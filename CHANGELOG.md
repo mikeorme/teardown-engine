@@ -1,5 +1,12 @@
 # Changelog
 
+## pricewatch 0.1.2 (2026-12-02)
+
+**Fixed: a failed `add` left an empty snapshot folder** (issue #4). Found while adding 100 pricing pages: each bot-walled page was correctly refused and dropped from the watchlist, but its `snapshots/<id>/` folder stayed behind.
+
+- A failed first `add` now removes the page's snapshot folder as well as its watchlist entry.
+- Regression test: `test/pricewatch-add.test.mjs` runs `add` against a local fake bot wall (it fails on 0.1.1).
+
 ## teardown 0.1.3 and pricewatch 0.1.1 (2026-12-02)
 
 **Fixed: robots.txt Allow rules were ignored** (issue #3). `/pricewatch:add https://chatgpt.com/pricing/` was refused as "disallowed by robots.txt", but chatgpt.com's robots.txt is an allow-list that ends in a blanket `Disallow: /` and explicitly allows `/pricing`. Both plugins only read `Disallow` lines.

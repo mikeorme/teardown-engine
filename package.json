@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/selftest.mjs && node test/pricewatch.test.mjs && node test/survey.test.mjs && claude plugin validate . && claude plugin validate plugins/teardown && claude plugin validate plugins/pricewatch",
+    "test": "node test/selftest.mjs && node test/pricewatch.test.mjs && node test/pricewatch-add.test.mjs && node test/survey.test.mjs && claude plugin validate . && claude plugin validate plugins/teardown && claude plugin validate plugins/pricewatch",
     "render:example": "node plugins/teardown/scripts/render.mjs examples/loopwork"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "pricewatch",
   "description": "Watch competitors' public pricing pages. Snapshots them, diffs against the last snapshot, and writes a change digest where every figure is verified against the saved pages.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Mike Orme"
   },

@@ -23,7 +23,7 @@
       "name": "pricewatch",
       "source": "./plugins/pricewatch",
       "description": "Watch competitors' public pricing pages; get a change digest where every figure is verified against saved snapshots.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "research",
       "keywords": [
         "pricing",

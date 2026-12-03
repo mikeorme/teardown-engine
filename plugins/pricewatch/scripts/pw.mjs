@@ -186,7 +186,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     writeJson(watchFile, wl);
     const existed = snapDates(id).length > 0;
     const [r] = await snapshotAll(wl.pages.filter((p) => p.id === id));
-    if (!r.ok && !existed) { wl.pages = wl.pages.filter((p) => p.id !== id); writeJson(watchFile, wl); } // never keep a page with no baseline
+    if (!r.ok && !existed) { wl.pages = wl.pages.filter((p) => p.id !== id); writeJson(watchFile, wl); fs.rmSync(path.join(dir, 'snapshots', id), { recursive: true, force: true }); } // never keep a page with no baseline, nor its folder
     console.log(JSON.stringify(r.ok ? { id, baseline: r.snapshot.capturedAt, lines: r.snapshot.lines.length, planCards: r.snapshot.planCards } : { id, error: r.error, kept: existed }));
     process.exit(r.ok ? 0 : 1);
   } else if (cmd === 'list') {
