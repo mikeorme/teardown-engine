@@ -289,9 +289,11 @@ try {
 
   // ---- 2. Discover
   const origin = homeOrigin;
-  const cand = all.filter((l) => sameBrand(l.href) && !SKIP.test(l.href + ' ' + l.label) && !disallowed(robots, l.href)
+  const LOCALE = /^\/(?:[a-z]{2}-[A-Za-z]{2,4}|en|fr|de|es|it|pt|ja|ko|zh|nl|sv|pl|ru|tr|ar|hi)\//; // other-language copies of the site
+  const homeLocale = LOCALE.test(new URL(page.url()).pathname);
+  const cand = all.filter((l) => sameBrand(l.href) && !SKIP.test(l.href + ' ' + l.label) && !disallowed(robots, l.href) && (homeLocale || !LOCALE.test(new URL(l.href).pathname))
     && !(new URL(l.href).pathname === '/' && new URL(l.href).hostname.replace(/^www\./, '') === host0) && !/^(dashboard|admin|accounts?)\./i.test(new URL(l.href).hostname));
-  const kindOf = (l) => { const pa = new URL(l.href).pathname; if (/^\/(blog|articles?)\//i.test(pa)) return 'resources'; for (const [k, re] of KINDS) if (re.test(pa + ' ' + l.label)) return k; return null; };
+  const kindOf = (l) => { const pa = new URL(l.href).pathname; if (/\/(blog|articles?|news)\//i.test(pa)) return 'resources'; for (const [k, re] of KINDS) if (re.test(pa + ' ' + l.label)) return k; return null; };
   navMap = cand.map((l) => ({ label: l.label, href: l.href, area: l.area, kind: kindOf(l) ?? 'other' })).slice(0, 80);
   const used = new Set([page.url()]);
   const pref = (k, l) => { // within a kind, the pages that answer the key question come first
@@ -376,7 +378,7 @@ try {
 await browser.close();
 
 const survey = {
-  tool: 'teardown-engine 0.1.1',
+  tool: 'teardown-engine 0.1.2',
   site: { host: host0, url: startUrl, surveyedAt: new Date().toISOString().slice(0, 10) },
   mode: lite ? 'lite' : 'full', status: steps.length ? 'captured' : 'blocked',
   ...(blockedReason ? (steps.length ? { signupNote: blockedReason } : { blockedReason }) : {}),

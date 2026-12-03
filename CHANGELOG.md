@@ -1,5 +1,13 @@
 # Changelog
 
+## teardown 0.1.2 (2026-12-02)
+
+**Fixed: the company page could be a blog post in another locale** (issue #2). Found on the first real app-first survey (perplexity.ai picked `/ar-SA/hub/blog/about-the-...` as its company page).
+
+- Any path containing `/blog/`, `/articles/` or `/news/` is now a resource page, wherever it sits.
+- Locale-prefixed paths (`/ar-SA/...`, `/fr/...`) are skipped unless the starting page is itself locale-prefixed.
+- Regression check added to `test/survey.test.mjs`.
+
 ## teardown 0.1.1 (2026-12-02)
 
 **Fixed: app-first sites were surveyed as 1 or 2 pages** (issue #1). A product whose home page is the app itself (Perplexity is the example that exposed it) has almost no navigation, so the survey had nothing to follow and the skill stopped.
