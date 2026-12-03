@@ -1,0 +1,1207 @@
+{
+  "tool": "teardown-engine 0.1.0",
+  "site": {
+    "host": "loopwork.co",
+    "url": "https://www.loopwork.co",
+    "surveyedAt": "2026-12-03"
+  },
+  "mode": "full",
+  "status": "captured",
+  "robotsDisallowRules": 1,
+  "durationSec": 69,
+  "signupEnd": {
+    "state": "no-form",
+    "url": "https://apps.shopify.com/loop-subscriptions",
+    "clicks": 1,
+    "from": "pricing",
+    "fields": [
+      {
+        "type": "select",
+        "label": "Change your language"
+      }
+    ],
+    "alternatives": [],
+    "submit": [],
+    "consent": [
+      "Resources Privacy policy FAQ Tutorial App Documentation",
+      "Terms of service",
+      "Your privacy choices"
+    ],
+    "passwordAsked": false
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "home",
+      "title": "Loop Subscriptions - Best Shopify Subscription App",
+      "url": "https://www.loopwork.co/",
+      "screenshot": "step-1.jpg",
+      "textFile": "page-1.txt",
+      "via": "entry",
+      "headings": [
+        "h1: The last subscription platform you'll ever need.",
+        "h2: Trusted by 4100+ Shopify subscription brands",
+        "h2: We know why you are here",
+        "h2: Real people.In your dedicated Slack channel.",
+        "h2: Built for how you run subscriptions on Shopify",
+        "h3: CUSTOMER PORTAL",
+        "h3: FAILED PAYMENT RECOVERY",
+        "h3: CANCELLATION FLOWS",
+        "h3: Turn cancellations into saves.",
+        "h3: GROWTH",
+        "h3: SURPRISE & DELIGHT",
+        "h3: OPERATIONS",
+        "h3: SUBSCRIPTION ANALYTICS",
+        "h2: 1,100+ brands migrated to Loop Here's what happened.",
+        "h2: That migration fear? We handle the whole thing.",
+        "h2: A premium Shopify subscription platform. Without the premium price tag."
+      ],
+      "ctas": [
+        "Book a demo",
+        "Book your consultation call \u2192",
+        "View Demo Store"
+      ],
+      "prices": [
+        "ed. Primal Queen scaled subscription revenue from $2M to $100M+ Read the story -> OSEA Malibu reported",
+        "mal Queen scaled subscription revenue from $2M to $100M+ Read the story -> OSEA Malibu reported churn mo",
+        "he story -> OSEA Malibu reported churn moved from 10% to 5% after migration to Loop Livingood Daily mig",
+        "y -> OSEA Malibu reported churn moved from 10% to 5% after migration to Loop Livingood Daily migrated",
+        "ers from Recharge to Loop Four Sigmatic measured ~90% rise in subscription cancellation save rate Becau"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Inter",
+            "body": "Inter",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "Loopfraunces Variable"
+            ]
+          },
+          "h1Px": 68,
+          "bodyPx": 32,
+          "bodyLineHeight": "20.3px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#220e48",
+            "#fffdf8"
+          ],
+          "accents": [
+            "#6b13f9",
+            "#9839ff"
+          ],
+          "textColor": "#3b197f",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 124,
+          "videos": 1,
+          "svgs": 7,
+          "stickyHeader": false,
+          "pageHeightPx": 8320,
+          "domNodes": 1033,
+          "domContentLoadedMs": 512,
+          "loadMs": 1690
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": []
+        }
+      },
+      "description": "Loop Subscriptions is the subscription app for Shopify that 4100+ DTC brands use to cut churn, recover failed payments, and manage subscriptions on Shopify.",
+      "mobileScreenshot": "step-1-mobile.jpg"
+    },
+    {
+      "n": 2,
+      "kind": "pricing",
+      "title": "Loop Subscriptions Pricing: From $99/mo, $0 Per-Order Fees",
+      "url": "https://www.loopwork.co/pricing",
+      "screenshot": "step-2.jpg",
+      "textFile": "page-2.txt",
+      "via": "nav: Pricing",
+      "headings": [
+        "h1: Scale your subscriptions. Not your fees",
+        "h2: Starter",
+        "h2: Enterprise",
+        "h2: See exactly what's included in each plan.",
+        "h3: Retention",
+        "h2: Trusted by leading Shopify brands",
+        "h2: Migration fully managed",
+        "h2: Everything before you book the call.",
+        "h3: How much does Loop cost?",
+        "h3: Does Loop charge a per-order fee?",
+        "h3: Does Loop charge setup fees, migration fees, or hidden charges?",
+        "h3: Does Loop charge for add-ons or have hidden fees?",
+        "h3: What kind of support does Loop offer?",
+        "h3: What will Loop cost at my order volume?",
+        "h2: See what Loop looks like for your brand."
+      ],
+      "ctas": [
+        "Book a demo",
+        "Start 14 days free trial",
+        "Contact sales",
+        "Book a demo ->",
+        "View Demo Store"
+      ],
+      "prices": [
+        "iptions pricing for Shopify \u2014 flat monthly plans, $0 per-order fees, free migration. Starter For bra",
+        "on. Starter For brands launching subscriptions $99 /month Transaction 1.0% 15\u00a2 per loyalty order Start 14 d",
+        "s launching subscriptions $99 /month Transaction 1.0% 15\u00a2 per loyalty order Start 14 days free trial KE",
+        "nching subscriptions $99 /month Transaction 1.0% 15\u00a2 per loyalty order Start 14 days free trial KEY FE",
+        "ro For brands scaling subscriptions MOST CHOSEN $399 /month Transaction 0.75% 10\u00a2 per loyalty order Book a de",
+        "ubscriptions MOST CHOSEN $399 /month Transaction 0.75% 10\u00a2 per loyalty order Book a demo EVERYTHING IN S",
+        "ptions MOST CHOSEN $399 /month Transaction 0.75% 10\u00a2 per loyalty order Book a demo EVERYTHING IN START",
+        "urself ANNUALIZED SUBSCRIPTION REVENUE PROCESSED $6B+ SHOPIFY SUBSCRIPTION BRANDS 4100+ MIGRATIONS TO",
+        "Forever (up to 50 active subscriptions), Starter ($99/month + 1.0% per transaction, no per-order fee), Pro ($",
+        "to 50 active subscriptions), Starter ($99/month + 1.0% per transaction, no per-order fee), Pro ($399/mon",
+        "h + 1.0% per transaction, no per-order fee), Pro ($399/month + 0.75% per transaction, no per-order fee), and E",
+        "transaction, no per-order fee), Pro ($399/month + 0.75% per transaction, no per-order fee), and Enterpris",
+        "plans charge a percentage of transaction volume (1.0% on Starter, 0.75% on Pro) with no per-order flat",
+        "ercentage of transaction volume (1.0% on Starter, 0.75% on Pro) with no per-order flat fee. At 10,000 sub",
+        "flat fee. At 10,000 subscription orders/month and $50 AOV, Loop Pro works out to approximately $4,149/m",
+        "and $50 AOV, Loop Pro works out to approximately $4,149/month. Does Loop charge setup fees, migration fees, or",
+        "p cost at my order volume? Loop's paid plans are $99/month + 1.0% (Starter) and $399/month + 0.75% (Pro), wi",
+        "order volume? Loop's paid plans are $99/month + 1.0% (Starter) and $399/month + 0.75% (Pro), with no p",
+        "p's paid plans are $99/month + 1.0% (Starter) and $399/month + 0.75% (Pro), with no per-order flat fee on eith",
+        "s are $99/month + 1.0% (Starter) and $399/month + 0.75% (Pro), with no per-order flat fee on either tier.",
+        "her tier. At 10,000 subscription orders/month and $50 AOV, Loop Pro works out to approximately $4,149/m",
+        "and $50 AOV, Loop Pro works out to approximately $4,149/month \u2014 month-to-month billing, no term commitment. See"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Loopfraunces Variable",
+            "body": "Inter",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "Loopfraunces Variable",
+              "Fraunces"
+            ]
+          },
+          "h1Px": 64,
+          "bodyPx": 16,
+          "bodyLineHeight": "30px",
+          "backgrounds": [
+            "#ffffff",
+            "#f7f3ec",
+            "#000000",
+            "#ff8a8a"
+          ],
+          "accents": [
+            "#642eff",
+            "#c8a96e"
+          ],
+          "textColor": "#9c9fa5",
+          "buttonRadius": "0px",
+          "buttonHeightPx": 50,
+          "images": 107,
+          "videos": 0,
+          "svgs": 5,
+          "stickyHeader": false,
+          "pageHeightPx": 5836,
+          "domNodes": 1700,
+          "domContentLoadedMs": 413,
+          "loadMs": 632
+        },
+        "merch": {
+          "planCards": 2,
+          "badges": [
+            "BEST VALUE",
+            "NEW",
+            "Included"
+          ],
+          "billingToggles": [],
+          "tables": 1,
+          "promos": [
+            "Start 14 days free trial"
+          ]
+        }
+      },
+      "description": "Loop Subscriptions pricing for Shopify: plans from $99/mo with $0 per-order fees and free migration. Compare Starter, Pro & Enterprise plans.",
+      "mobileScreenshot": "step-2-mobile.jpg"
+    },
+    {
+      "n": 3,
+      "kind": "product",
+      "title": "Best Subscription Management App for Shopify | Loop Subscriptions",
+      "url": "https://www.loopwork.co/management-features",
+      "screenshot": "step-3.jpg",
+      "textFile": "page-3.txt",
+      "via": "nav: Manage",
+      "headings": [
+        "h1: Turn Operational Chaos Into Seamless Scale",
+        "h2: Intelligent automation that thinks ahead",
+        "h3: Event-based triggers across the subscriber lifecycle",
+        "h3: Multi-step workflows that handle complexity",
+        "h3: Automated execution with full control",
+        "h2: Bulk operations that actually scale",
+        "h3: Enterprise-scale processing power",
+        "h3: Smart targeting that finds exactly who you need",
+        "h3: Bulletproof execution with full visibility",
+        "h2: Alert center that keeps you ahead of problems",
+        "h3: Proactive issue detection",
+        "h3: Smart resolution guidance",
+        "h3: Comprehensive monitoring",
+        "h2: Smart inventory management that prevents revenue loss",
+        "h3: Automated inventory controls that protect revenue",
+        "h3: Flexible handling for different scenarios",
+        "h3: Real-time alerts and reporting",
+        "h2: API and integration capabilities",
+        "h3: Essential integrations",
+        "h3: Custom development support",
+        "h2: Ready to scale your subscription business?"
+      ],
+      "ctas": [
+        "Book a demo",
+        "Book demo",
+        "Talk to sales",
+        "View Demo Store"
+      ],
+      "prices": [],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "DM Serif Display",
+            "body": "Arial",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "DM Serif Display"
+            ]
+          },
+          "h1Px": 64,
+          "bodyPx": 14,
+          "bodyLineHeight": "20px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#7726d9",
+            "#f5f7ff"
+          ],
+          "accents": [],
+          "textColor": "#333333",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 84,
+          "videos": 0,
+          "svgs": 9,
+          "stickyHeader": false,
+          "pageHeightPx": 6087,
+          "domNodes": 788,
+          "domContentLoadedMs": 233,
+          "loadMs": 508
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Apply discounts and rewards"
+          ]
+        }
+      },
+      "description": "Scale your recurring revenue with Loop, the top subscription management app for Shopify brands. Automate, customize, and optimize your subscriptions effortlessly."
+    },
+    {
+      "n": 4,
+      "kind": "platform",
+      "title": "Loop API reference",
+      "url": "https://developer.loopwork.co/reference/api-reference",
+      "screenshot": "step-4.jpg",
+      "textFile": "page-4.txt",
+      "via": "nav: Developer Hub",
+      "headings": [
+        "h2: OVERVIEW",
+        "h2: ADMIN API",
+        "h2: STOREFRONT API",
+        "h2: WEBHOOKS",
+        "h1: Loop API reference",
+        "h3: Loop APIs Overview",
+        "h3: Error handling in Loop APIs"
+      ],
+      "ctas": [
+        "Webhook retry mechanism"
+      ],
+      "prices": [],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Twemoji Country Flags",
+            "body": "Twemoji Country Flags",
+            "distinct": [
+              "Twemoji Country Flags",
+              "Arial"
+            ]
+          },
+          "h1Px": 31,
+          "bodyPx": 15,
+          "bodyLineHeight": "22.5px",
+          "backgrounds": [
+            "#ffffff",
+            "#7d41ff",
+            "#f0f5ff",
+            "#e1f7ec"
+          ],
+          "accents": [
+            "#7d41ff"
+          ],
+          "textColor": "#32343a",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 3,
+          "videos": 0,
+          "svgs": 12,
+          "stickyHeader": false,
+          "pageHeightPx": 900,
+          "domNodes": 1878,
+          "domContentLoadedMs": 655,
+          "loadMs": 917
+        },
+        "merch": {
+          "planCards": 0,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Discount actions",
+            "Update discount",
+            "Remove discount",
+            "Remove all discounts",
+            "Discount actions",
+            "Apply discount code"
+          ]
+        }
+      },
+      "description": "The Loop API is primarily a REST API with predictable, resource-oriented URLs. It accepts JSON-encoded request bodies, returns JSON-encoded responses, and uses standard HTTP response codes, authentication, and methods. This design ensures a consistent and reliable interface for developers to interac"
+    },
+    {
+      "n": 5,
+      "kind": "customers",
+      "title": "Customer Migration Success Stories by Loop Subscriptions",
+      "url": "https://www.loopwork.co/customer-stories",
+      "screenshot": "step-5.jpg",
+      "textFile": "page-5.txt",
+      "via": "nav: Case Studies",
+      "headings": [
+        "h1: Success stories from subscription brands like yours",
+        "h2: Ready to see the Loop difference?"
+      ],
+      "ctas": [
+        "Book a demo",
+        "Industry",
+        "View Demo Store"
+      ],
+      "prices": [
+        "a UK heart-health brand cut first-order churn by 25% in ~2 months on Loop How Veloforte kept athletes",
+        "pplement First grew its subscription take rate by 53% How Beam earned $1M+ from existing subscribers in",
+        "its subscription take rate by 53% How Beam earned $1M+ from existing subscribers in 12 months How Anat",
+        "its best-selling bundle and grew subscribers by ~66% in a year on Loop Healthy Metal grew MRR 6x with",
+        "in a year on Loop Healthy Metal grew MRR 6x with 70% CVR on checkout links How WeNatal added $100K fro",
+        "with 70% CVR on checkout links How WeNatal added $100K from existing subscribers at zero CAC How Peachy"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Fraunces",
+            "body": "JetBrains Mono",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "Fraunces",
+              "JetBrains Mono",
+              "Abel"
+            ]
+          },
+          "h1Px": 70,
+          "bodyPx": 14,
+          "bodyLineHeight": "15px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#310f6f",
+            "#0f1235"
+          ],
+          "accents": [
+            "#9839ff",
+            "#0d0c09"
+          ],
+          "textColor": "#8a8a87",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 174,
+          "videos": 0,
+          "svgs": 8,
+          "stickyHeader": false,
+          "pageHeightPx": 3589,
+          "domNodes": 1293,
+          "domContentLoadedMs": 309,
+          "loadMs": 539
+        },
+        "merch": {
+          "planCards": 2,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": []
+        }
+      },
+      "description": "Learn how top DTC Shopify brands leverage Loop Subscriptions to improve subscriber experience and grow LTV and reduce churn"
+    },
+    {
+      "n": 6,
+      "kind": "resources",
+      "title": "Increase & Retain Subscribers Easily | Shopify Subscription Tips",
+      "url": "https://www.loopwork.co/blog",
+      "screenshot": "step-6.jpg",
+      "textFile": "page-6.txt",
+      "via": "nav: Blogs",
+      "headings": [],
+      "ctas": [
+        "Book a demo",
+        "View Demo Store"
+      ],
+      "prices": [
+        "s Pets & Animals Food & Drinks Lilac St. measured 72.7% subscription revenue growth Dec 16, 2025 Live Bea",
+        "c 16, 2025 Live Bearded Scaled Subscriptions from 5% to 20% of Revenue In 9 Months Dec 15, 2025 Lumin:",
+        "2025 Live Bearded Scaled Subscriptions from 5% to 20% of Revenue In 9 Months Dec 15, 2025 Lumin: 17% Mo",
+        "to 20% of Revenue In 9 Months Dec 15, 2025 Lumin: 17% More Revenue From Existing Subscribers (4 months)"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": null,
+            "body": "Arial",
+            "distinct": [
+              "Arial",
+              "Inter"
+            ]
+          },
+          "h1Px": null,
+          "bodyPx": 14,
+          "bodyLineHeight": "20px",
+          "backgrounds": [
+            "#ffffff",
+            "#f5f5f5",
+            "#f8f9fd",
+            "#000000"
+          ],
+          "accents": [
+            "#6b3eff"
+          ],
+          "textColor": "#333333",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 364,
+          "videos": 0,
+          "svgs": 5,
+          "stickyHeader": false,
+          "pageHeightPx": 4336,
+          "domNodes": 2944,
+          "domContentLoadedMs": 206,
+          "loadMs": 454
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": []
+        }
+      },
+      "description": "Boost your Shopify store\u2019s subscriptions with expert DTC insights. Learn proven strategies to increase and retain subscribers for long-term growth."
+    },
+    {
+      "n": 7,
+      "kind": "product",
+      "title": "Automate & Personalize Subscriptions at Scale with Loop Flows",
+      "url": "https://www.loopwork.co/feature/loop-flows",
+      "screenshot": "step-7.jpg",
+      "textFile": "page-7.txt",
+      "via": "nav: Loop Flows",
+      "headings": [
+        "h1: Create personalized subscription journeys",
+        "h2: OSEA Malibu cut churn in half, from 10% to 5%",
+        "h2: Use IF-THEN logic to create workflows without code.",
+        "h1: Why competitors can't keep up",
+        "h2: Powerful flow capabilities",
+        "h2: Results that speak for themselves",
+        "h2: Built for Scale, Loved by Customers",
+        "h2: Ready to scale your subscription business?"
+      ],
+      "ctas": [
+        "Book a demo",
+        "Talk to sales",
+        "View Demo Store"
+      ],
+      "prices": [
+        "iption brands OSEA Malibu cut churn in half, from 10% to 5% \u201cThe migration process to Loop was surprisi",
+        "brands OSEA Malibu cut churn in half, from 10% to 5% \u201cThe migration process to Loop was surprisingly s",
+        "ansition with minimal disruption to our service.\" 50% Reduced churn in 6 months 2 week Migration time t",
+        "ak for themselves Achieved 3X subscription growth 73.5% increase in subscription revenue over 9 months -",
+        "ease in subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions",
+        "n subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions Connor W",
+        "egy Increased first-time subscription orders from 4% to 18-20% by making subscribe & save the default",
+        "ased first-time subscription orders from 4% to 18-20% by making subscribe & save the default option Wid",
+        "conversion improvements Reactivation success rate 40% of canceled subscribers returned through targeted",
+        "OSEA Malibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue",
+        "alibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue from",
+        "in 6 months while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team",
+        "nths while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team Premium",
+        "icantly Personalized cancellation flows Achieved 3% save rate through custom messaging based on order",
+        "ers feel truly valued Achieved API-powered growth 18% YTD subscription revenue growth ($1.16M) and 36%",
+        "wered growth 18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehe",
+        "18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehensive API",
+        "scriptions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintai",
+        "ions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintaining 3%",
+        "0% of total revenue in 9 months while maintaining 3% average churn rate Anthony Mink Founder, Live Bea",
+        "the default option on product pages, resulting in 130% growth in subscription conversions with no impact",
+        "site conversion Dedicated benefits page Achieved 9% save rate by interrupting cancellation process wi",
+        "ds journey Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in",
+        "ney Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in the cus",
+        "er portal Mammaly maximized subscriber engagement 30% of subscribers updated payment methods via Quick"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "DM Serif Display",
+            "body": "Arial",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "DM Serif Display"
+            ]
+          },
+          "h1Px": 64,
+          "bodyPx": 14,
+          "bodyLineHeight": "20px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#7726d9",
+            "#f5f7ff"
+          ],
+          "accents": [],
+          "textColor": "#333333",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 118,
+          "videos": 0,
+          "svgs": 7,
+          "stickyHeader": false,
+          "pageHeightPx": 6194,
+          "domNodes": 919,
+          "domContentLoadedMs": 271,
+          "loadMs": 523
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Discounts stack and kill margin",
+            "Duplicate-discount guardrail keeps promos clean",
+            "Tiered discount strategy",
+            "White-labeled BYOB experience with incremental discount structure and intuitive selection interface for personalized product bundles"
+          ]
+        }
+      },
+      "description": "Leverage Loop Flows to automate and personalize subscriber journeys effortlessly. Create customized rewards and enhance retention with intelligent flows for DTC brands."
+    },
+    {
+      "n": 8,
+      "kind": "platform",
+      "title": "Home | Loop Subscriptions Help Center",
+      "url": "https://help.loopwork.co/en/",
+      "screenshot": "step-8.jpg",
+      "textFile": "page-8.txt",
+      "via": "nav: API Documentation",
+      "headings": [
+        "h1: How can we help you?",
+        "h2: Collections"
+      ],
+      "ctas": [
+        "Getting started"
+      ],
+      "prices": [],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Inter",
+            "body": "Inter",
+            "distinct": [
+              "Inter"
+            ]
+          },
+          "h1Px": 60,
+          "bodyPx": 13,
+          "bodyLineHeight": "19.5px",
+          "backgrounds": [
+            "#ffffff"
+          ],
+          "accents": [],
+          "textColor": "#595959",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 37,
+          "videos": 0,
+          "svgs": 19,
+          "stickyHeader": true,
+          "pageHeightPx": 1972,
+          "domNodes": 459,
+          "domContentLoadedMs": 1158,
+          "loadMs": 1610
+        },
+        "merch": {
+          "planCards": 0,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": []
+        }
+      },
+      "description": "Loop Subscriptions Help Center"
+    },
+    {
+      "n": 9,
+      "kind": "product",
+      "title": "Create Box Subscriptions & Bundles Easily with Loop",
+      "url": "https://www.loopwork.co/feature/bundle-builder",
+      "screenshot": "step-9.jpg",
+      "textFile": "page-9.txt",
+      "via": "nav: Bundles",
+      "headings": [
+        "h1: Bundle subscriptions that give growth",
+        "h2: Lilac St. Curls Up 72.7% More Revenue with Loop",
+        "h2: Build your own bundles",
+        "h2: Buy more, save more bundles",
+        "h2: Preset bundles",
+        "h2: Results that speak for themselves",
+        "h2: Built for Scale, Loved by Customers",
+        "h2: Ready to scale your subscription business?"
+      ],
+      "ctas": [
+        "Book a demo",
+        "Talk to sales",
+        "View Demo Store"
+      ],
+      "prices": [
+        "0+ Shopify subscription brands Lilac St. Curls Up 72.7% More Revenue with Loop \"Loop delivered excellent",
+        "ponents that we needed.\" 5X growth in subscribers 17% blended save rate with retention strategies Build",
+        "m thresholds and discount percentages (Buy 4 Save 10%, Buy 8 Save 30%) Value-based pricing Create subsc",
+        "discount percentages (Buy 4 Save 10%, Buy 8 Save 30%) Value-based pricing Create subscription value fl",
+        "ak for themselves Achieved 3X subscription growth 73.5% increase in subscription revenue over 9 months -",
+        "ease in subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions",
+        "n subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions Connor W",
+        "egy Increased first-time subscription orders from 4% to 18-20% by making subscribe & save the default",
+        "ased first-time subscription orders from 4% to 18-20% by making subscribe & save the default option Wid",
+        "conversion improvements Reactivation success rate 40% of canceled subscribers returned through targeted",
+        "OSEA Malibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue",
+        "alibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue from",
+        "in 6 months while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team",
+        "nths while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team Premium",
+        "icantly Personalized cancellation flows Achieved 3% save rate through custom messaging based on order",
+        "ers feel truly valued Achieved API-powered growth 18% YTD subscription revenue growth ($1.16M) and 36%",
+        "wered growth 18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehe",
+        "18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehensive API",
+        "scriptions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintai",
+        "ions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintaining 3%",
+        "0% of total revenue in 9 months while maintaining 3% average churn rate Anthony Mink Founder, Live Bea",
+        "the default option on product pages, resulting in 130% growth in subscription conversions with no impact",
+        "site conversion Dedicated benefits page Achieved 9% save rate by interrupting cancellation process wi",
+        "ds journey Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in",
+        "ney Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in the cus"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "DM Serif Display",
+            "body": "Arial",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "DM Serif Display"
+            ]
+          },
+          "h1Px": 64,
+          "bodyPx": 14,
+          "bodyLineHeight": "20px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#7726d9",
+            "#f5f7ff"
+          ],
+          "accents": [],
+          "textColor": "#333333",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 108,
+          "videos": 0,
+          "svgs": 7,
+          "stickyHeader": false,
+          "pageHeightPx": 6476,
+          "domNodes": 907,
+          "domContentLoadedMs": 289,
+          "loadMs": 584
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Flexible discount tiers",
+            "Set custom thresholds and discount percentages (Buy 4 Save 10%, Buy 8 Save 30%)",
+            "Create subscription value flows that replicate bundle-like discounting without formal bundle SKUs",
+            "Convert starter kit bundles into individual product subscriptions while maintaining discounts",
+            "Tiered discount strategy",
+            "White-labeled BYOB experience with incremental discount structure and intuitive selection interface for personalized product bundles"
+          ]
+        }
+      },
+      "description": "Launch box or bundle subscriptions on your store in under an hour with Loop. Offer subscribers the flexibility to build their own bundles for a personalized shopping experience."
+    },
+    {
+      "n": 10,
+      "kind": "product",
+      "title": "Reduce subscriber churn for DTC brands on Shopify | Loop Cancellation Flows",
+      "url": "https://www.loopwork.co/feature/cancellation-flows",
+      "screenshot": "step-10.jpg",
+      "textFile": "page-10.txt",
+      "via": "nav: Cancellation Flows",
+      "headings": [
+        "h1: Intelligent cancellation flows",
+        "h2: Organics Ocean reported ~77% churn reduction after Migration to Loop",
+        "h2: Personalised engagement to promote subscription benefits",
+        "h2: Understand why they're leaving",
+        "h2: Suggest smart alternatives",
+        "h2: Hook with offers",
+        "h2: Results that speak for themselves",
+        "h2: Built for Scale, Loved by Customers",
+        "h2: Ready to scale your subscription business?"
+      ],
+      "ctas": [
+        "Book a demo",
+        "Talk to sales",
+        "View Demo Store"
+      ],
+      "prices": [
+        "pify subscription brands Organics Ocean reported ~77% churn reduction after Migration to Loop \u201cMigratin",
+        "tion business properly.\u201d 5X growth in subscribers 17% blended save rate with retention strategies Perso",
+        "ak for themselves Achieved 3X subscription growth 73.5% increase in subscription revenue over 9 months -",
+        "ease in subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions",
+        "n subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions Connor W",
+        "egy Increased first-time subscription orders from 4% to 18-20% by making subscribe & save the default",
+        "ased first-time subscription orders from 4% to 18-20% by making subscribe & save the default option Wid",
+        "conversion improvements Reactivation success rate 40% of canceled subscribers returned through targeted",
+        "OSEA Malibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue",
+        "alibu cut churn in half Reduced churn from 10% to 5% in 6 months while increasing upsell revenue from",
+        "in 6 months while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team",
+        "nths while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions OSEA Malibu Team Premium",
+        "icantly Personalized cancellation flows Achieved 3% save rate through custom messaging based on order",
+        "ers feel truly valued Achieved API-powered growth 18% YTD subscription revenue growth ($1.16M) and 36%",
+        "wered growth 18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehe",
+        "18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehensive API",
+        "scriptions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintai",
+        "ions 4X Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintaining 3%",
+        "0% of total revenue in 9 months while maintaining 3% average churn rate Anthony Mink Founder, Live Bea",
+        "the default option on product pages, resulting in 130% growth in subscription conversions with no impact",
+        "site conversion Dedicated benefits page Achieved 9% save rate by interrupting cancellation process wi",
+        "ds journey Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in",
+        "ney Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in the cus",
+        "er portal Mammaly maximized subscriber engagement 30% of subscribers updated payment methods via Quick",
+        "ers updated payment methods via Quick Actions and 18% reactivation rate through seamless customer exper"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "DM Serif Display",
+            "body": "Arial",
+            "distinct": [
+              "Arial",
+              "Inter",
+              "DM Serif Display"
+            ]
+          },
+          "h1Px": 64,
+          "bodyPx": 14,
+          "bodyLineHeight": "20px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#7726d9",
+            "#f5f7ff"
+          ],
+          "accents": [],
+          "textColor": "#333333",
+          "buttonRadius": null,
+          "buttonHeightPx": null,
+          "images": 113,
+          "videos": 0,
+          "svgs": 7,
+          "stickyHeader": false,
+          "pageHeightPx": 7246,
+          "domNodes": 932,
+          "domContentLoadedMs": 289,
+          "loadMs": 534
+        },
+        "merch": {
+          "planCards": 1,
+          "badges": [],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Provide targeted discounts or gifts based on customer order history and cancellation reason",
+            "Tiered discount strategy",
+            "White-labeled BYOB experience with incremental discount structure and intuitive selection interface for personalized product bundles"
+          ]
+        }
+      },
+      "description": "Lower churn with Loop's customizable cancellation flows. Add exit surveys, videos, GIFs, and discount incentives to retain more subscribers for your Shopify DTC brand."
+    },
+    {
+      "n": 11,
+      "kind": "signup",
+      "title": "Loop Subscriptions App - Subscription app to manage subscriptions at scale | Shopify App Store",
+      "url": "https://apps.shopify.com/loop-subscriptions",
+      "screenshot": "step-11.jpg",
+      "textFile": "page-11.txt",
+      "via": "click: \"Start 14 days free trial\"",
+      "headings": [
+        "h1: Loop Subscriptions App",
+        "h2: Featured images gallery",
+        "h2: Boost Subscriber Growth with an All-in-One Subscription App for Smart Offers, Bundles & Cancel Flows",
+        "h2: Pricing",
+        "h3: $99 / month",
+        "h3: $399 / month",
+        "h2: Reviews (828)",
+        "h2: Support",
+        "h3: Resources",
+        "h3: Developer",
+        "h2: More apps like this",
+        "h2: Want to add an app?"
+      ],
+      "ctas": [
+        "Start for free",
+        "View demo store",
+        "Freemium",
+        "Try Shopify free for 3 days"
+      ],
+      "prices": [
+        "ubscriptions growth & revenue analytics Starter $99 / month 1% transaction fee + 15\u00a2 per loyalty order Feat",
+        "growth & revenue analytics Starter $99 / month 1% transaction fee + 15\u00a2 per loyalty order Features",
+        "ytics Starter $99 / month 1% transaction fee + 15\u00a2 per loyalty order Features Native loyalty and r",
+        "ks and one-click actions 14-day free trial Pro $399 / month 0.75% transaction fee + 10\u00a2 per loyalty order F",
+        "ck actions 14-day free trial Pro $399 / month 0.75% transaction fee + 10\u00a2 per loyalty order Features",
+        "trial Pro $399 / month 0.75% transaction fee + 10\u00a2 per loyalty order Features Dedicated CSM and Sl",
+        "ing the app November 16, 2026 We\u2019ve been charged US$2,403.50 for Loop since June, despite never completing our",
+        "ny monthly invoices. Finding out we\u2019d been paying US$399 per month for a platform we weren\u2019t using was a significant"
+      ],
+      "signals": {
+        "design": {
+          "fonts": {
+            "h1": "Inter var",
+            "body": "Inter var",
+            "distinct": [
+              "Inter var"
+            ]
+          },
+          "h1Px": 18,
+          "bodyPx": 16,
+          "bodyLineHeight": "20.3px",
+          "backgrounds": [
+            "#ffffff",
+            "#000000",
+            "#fafaf9",
+            "#f5f5f4"
+          ],
+          "accents": [
+            "#4ade80"
+          ],
+          "textColor": "#000000",
+          "buttonRadius": "9999px",
+          "buttonHeightPx": 49,
+          "images": 41,
+          "videos": 0,
+          "svgs": 73,
+          "stickyHeader": true,
+          "pageHeightPx": 4231,
+          "domNodes": 1263,
+          "domContentLoadedMs": 611,
+          "loadMs": 664
+        },
+        "merch": {
+          "planCards": 2,
+          "badges": [
+            "Free"
+          ],
+          "billingToggles": [],
+          "tables": 0,
+          "promos": [
+            "Free plan available. Free trial available.",
+            "14-day free trial",
+            "14-day free trial",
+            "Free trial available"
+          ]
+        }
+      },
+      "description": "Loop is a subscription app built to grow subscriber LTV with bundles, cancel flows, and a portal that boosts retention across the entire subscription journey.",
+      "elapsedMs": 10906,
+      "clicks": 1,
+      "form": {
+        "fields": [
+          {
+            "type": "select",
+            "label": "Change your language"
+          }
+        ],
+        "alternatives": [],
+        "submit": [],
+        "consent": [
+          "Resources Privacy policy FAQ Tutorial App Documentation",
+          "Terms of service",
+          "Your privacy choices"
+        ],
+        "passwordAsked": false
+      }
+    }
+  ],
+  "navMap": [
+    {
+      "label": "Acquire",
+      "href": "https://www.loopwork.co/acquire",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Retain",
+      "href": "https://www.loopwork.co/retention",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Manage",
+      "href": "https://www.loopwork.co/management-features",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Loop Flows",
+      "href": "https://www.loopwork.co/feature/loop-flows",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Bundles",
+      "href": "https://www.loopwork.co/feature/bundle-builder",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Cancellation Flows",
+      "href": "https://www.loopwork.co/feature/cancellation-flows",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Customer Portal",
+      "href": "https://www.loopwork.co/feature/customer-portal",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Dunning Management",
+      "href": "https://www.loopwork.co/feature/dunning-management",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Upsell",
+      "href": "https://www.loopwork.co/feature/upsell",
+      "area": "header",
+      "kind": "product"
+    },
+    {
+      "label": "Case Studies",
+      "href": "https://www.loopwork.co/customer-stories",
+      "area": "header",
+      "kind": "customers"
+    },
+    {
+      "label": "Wall of love",
+      "href": "https://www.loopwork.co/reviews",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Migration",
+      "href": "https://www.loopwork.co/migration",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Pricing",
+      "href": "https://www.loopwork.co/pricing",
+      "area": "header",
+      "kind": "pricing"
+    },
+    {
+      "label": "Blogs",
+      "href": "https://www.loopwork.co/blog",
+      "area": "header",
+      "kind": "resources"
+    },
+    {
+      "label": "Help Centre",
+      "href": "https://help.loopwork.co/en/",
+      "area": "header",
+      "kind": "resources"
+    },
+    {
+      "label": "Developer Hub",
+      "href": "https://developer.loopwork.co/reference/api-reference",
+      "area": "header",
+      "kind": "platform"
+    },
+    {
+      "label": "Changelog 2026",
+      "href": "https://updates.loopwork.co/",
+      "area": "header",
+      "kind": "resources"
+    },
+    {
+      "label": "Playbooks",
+      "href": "https://www.loopwork.co/downloads",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Loop vs. Recharge",
+      "href": "https://www.loopwork.co/compare/recharge-alternative",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Loop vs. Skio",
+      "href": "https://www.loopwork.co/compare/skio-alternative",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Loop vs. Ordergroove",
+      "href": "https://www.loopwork.co/compare/ordergroove-alternative",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Loop vs. Stay.ai",
+      "href": "https://www.loopwork.co/compare/stayai-alternative",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Book demo",
+      "href": "https://www.loopwork.co/book-a-demo",
+      "area": "header",
+      "kind": "other"
+    },
+    {
+      "label": "Demo Store",
+      "href": "https://demo.loopwork.co/",
+      "area": "footer",
+      "kind": "product"
+    },
+    {
+      "label": "Widget Library",
+      "href": "https://www.loopwork.co/widget-gallery",
+      "area": "footer",
+      "kind": "other"
+    },
+    {
+      "label": "Shopify Bundle Examples",
+      "href": "https://www.loopwork.co/template-gallery?tab=bundles",
+      "area": "footer",
+      "kind": "other"
+    },
+    {
+      "label": "Agency Partnerships",
+      "href": "https://www.loopwork.co/agency-partners",
+      "area": "footer",
+      "kind": "platform"
+    },
+    {
+      "label": "Tech Partnerships",
+      "href": "https://www.loopwork.co/tech-partners",
+      "area": "footer",
+      "kind": "platform"
+    },
+    {
+      "label": "Refer a lead",
+      "href": "https://www.loopwork.co/partner-referral",
+      "area": "footer",
+      "kind": "platform"
+    },
+    {
+      "label": "Help Centre",
+      "href": "https://learn.loopwork.co/",
+      "area": "footer",
+      "kind": "resources"
+    },
+    {
+      "label": "Getting Started",
+      "href": "https://learn.loopwork.co/en/article/getting-started-with-loop-1oggqmp/",
+      "area": "footer",
+      "kind": "other"
+    },
+    {
+      "label": "API Documentation",
+      "href": "https://learn.loopwork.co/en/article/api-documentation-1ltw5ii/",
+      "area": "footer",
+      "kind": "platform"
+    },
+    {
+      "label": "Migration Process",
+      "href": "https://www.loopwork.co/migration-process-and-faqs",
+      "area": "footer",
+      "kind": "other"
+    },
+    {
+      "label": "California Automatic Renewal Law (ARL)",
+      "href": "https://learn.loopwork.co/en/article/compliance-with-california-automatic-renewal-law-arl-zhi674/",
+      "area": "footer",
+      "kind": "other"
+    }
+  ],
+  "stack": {
+    "generator": null,
+    "scriptHosts": [
+      "js-na2.usemessages.com",
+      "js-na2.hscollectedforms.net",
+      "js-na2.hs-analytics.net",
+      "js-na2.hs-banner.com",
+      "js-na2.hubspot.com",
+      "www.clarity.ms",
+      "scripts.clarity.ms",
+      "connect.facebook.net",
+      "app.factors.ai",
+      "sc.lfeeder.com",
+      "scout-cdn.salesloft.com",
+      "static.ads-twitter.com",
+      "us4-cx.outplayhq.com",
+      "bat.bing.com"
+    ],
+    "signals": [
+      "Google Tag Manager dataLayer"
+    ],
+    "server": "cloudflare",
+    "poweredBy": null
+  },
+  "signupNote": "signup CTA not clickable"
+}

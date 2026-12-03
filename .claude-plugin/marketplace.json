@@ -1,0 +1,15 @@
+{
+  "name": "teardown-engine",
+  "owner": { "name": "Mike Orme" },
+  "metadata": { "description": "Evidence-checked competitive teardowns for product and marketing people." },
+  "plugins": [
+    {
+      "name": "teardown",
+      "source": "./plugins/teardown",
+      "description": "Survey a public website's nav, pricing and sign-up path, then write a teardown where every figure is verified against the captured pages.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["competitive-analysis", "pricing", "website-audit"]
+    }
+  ]
+}

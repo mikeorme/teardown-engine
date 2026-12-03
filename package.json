@@ -1,0 +1,10 @@
+{
+  "name": "teardown-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/selftest.mjs && claude plugin validate . && claude plugin validate plugins/teardown",
+    "render:example": "node plugins/teardown/scripts/render.mjs examples/loopwork"
+  }
+}

@@ -1,0 +1,87 @@
+# Teardown Engine
+
+A Claude Code plugin that tears down a public website the way a product marketer would, and **refuses to publish a number it didn't read on the page**.
+
+```
+/teardown:site stripe.com
+```
+
+It visits the site's own navigation (pricing, products, developers, customers, company), clicks the primary sign-up button without typing anything, and writes a report on positioning, offerings, pricing, merchandising, platform, design and company, plus a few testable hypotheses.
+
+![A teardown of Loop Subscriptions](docs/demo.png)
+
+[Read the full demo teardown](examples/loopwork/teardown.md) (a real run against loopwork.co, with screenshots and the captured page text in [`examples/loopwork`](examples/loopwork)).
+
+## Why this exists
+
+An LLM asked to "analyse a competitor's pricing" will write fluent, confident prose, and some of it will be invented. For competitive work that is worse than no report, because someone will repeat the number in a meeting.
+
+Teardown Engine splits the job so the invention has nowhere to hide:
+
+1. **Survey** (a script, no model): a headless browser reads the site and saves every page's text, screenshots and measured design signals.
+2. **Write** (the model): Claude writes the teardown from those saved pages only.
+3. **Verify** (a script, no model): every price, percentage, count and hex colour in the report must appear in the captured pages, and every quoted phrase must appear word for word on the page it cites. Derived arithmetic is rejected on purpose: if the site never printed "$261", the report may not say "$261".
+4. **Render** refuses to run on a report that fails verification.
+
+The verifier has its own tests (`npm test`): an invented price, an invented quote, a quote cited to the wrong page, derived arithmetic, a missing section and a ragged table are each planted in a copy of the example and must each be caught.
+
+## Install
+
+```
+/plugin marketplace add mikeorme/teardown-engine
+/plugin install teardown@teardown-engine
+```
+
+First run installs Playwright and a Chromium build next to the plugin's scripts (about 150 MB, needs Node 18+). Then:
+
+```
+/teardown:site https://example.com          # about 14 pages, 2 to 4 minutes
+/teardown:site https://example.com --lite   # about 6 pages
+```
+
+Output lands in `teardowns/<host>/`: `teardown.html` (open it), `teardown.md` (paste it), `teardown.json`, `survey.json`, `page-N.txt` and `step-N.jpg`.
+
+## What it reads and what it won't do
+
+- Public pages, logged out. It never creates an account, types into a form, or buys anything. The sign-up step is observed (what the form asks for, which alternatives it offers, what consent text appears) and then it stops.
+- It honours `robots.txt` for every page it chooses to visit, paces its requests, identifies itself in the user agent (`TeardownEngine/0.1`), and caps itself at 16 pages.
+- If a site rate-limits or blocks it, it records that and stops; it does not work around it.
+- Keep your own employer's internal material out of any teardown. The tool only reads what a stranger could see.
+
+## What it can't tell you
+
+- It reports what the pages say, not how customers react. Hypotheses are marked untested; the report ends with what the survey proves versus what needs real customer or market evidence.
+- Pages behind a login, a bot wall or heavy client-side rendering may come back thin. A thin survey is reported as thin.
+- Design findings are measurements (type sizes, colours, plan cards, badges, billing toggles) plus labelled judgement, not a usability study.
+- Public pages change. Every teardown carries its survey date.
+
+## Layout
+
+```
+.claude-plugin/marketplace.json      the marketplace
+plugins/teardown/
+  .claude-plugin/plugin.json
+  skills/site/SKILL.md               the workflow Claude follows (/teardown:site)
+  scripts/survey.mjs                 Playwright discovery survey
+  scripts/verify.mjs                 the honesty check
+  scripts/render.mjs                 teardown.md + teardown.html
+  scripts/setup.mjs                  one-time dependency install
+examples/loopwork/                   a real run, end to end
+test/selftest.mjs                    planted-error tests for the verifier
+```
+
+## Origin and roadmap
+
+The survey engine comes from the [Merchant Growth Lab](https://mikeorme.github.io/merchant-growth-lab/), a personal project that has surveyed and written up merchant-growth sites daily. This repo packages that method as a plugin anyone can run on their own targets.
+
+Next, in order of what I'd want most: change tracking (re-survey and diff, so "what moved on their pricing page this month" is a command), a side-by-side comparison of two teardowns, and an agent-readiness lens (can an AI agent find the price and buy?).
+
+## Development
+
+```
+npm test        # planted-error tests + claude plugin validate
+```
+
+MIT licensed. Issues and pull requests welcome.
+
+**Third-party content.** `examples/loopwork` includes the captured text and screenshots of a public website, kept only as the evidence the demo's checks run against. It belongs to its owner; if you represent Loop and want it removed, open an issue and it will be.

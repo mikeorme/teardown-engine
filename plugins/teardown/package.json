@@ -1,0 +1,8 @@
+{
+  "name": "teardown-engine-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scripts behind the teardown plugin: survey a public site, verify a teardown, render it.",
+  "dependencies": { "playwright": "^1.49.0" }
+}

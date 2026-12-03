@@ -1,0 +1,161 @@
+URL: https://www.loopwork.co/feature/bundle-builder
+TITLE: Create Box Subscriptions & Bundles Easily with Loop
+DESCRIPTION: Launch box or bundle subscriptions on your store in under an hour with Loop. Offer subscribers the flexibility to build their own bundles for a personalized shopping experience.
+
+Bundle subscriptions that give growth
+Transform your subscription offering with flexible bundling that boosts AOV and retention
+
+Book a demo
+Know more
+Trusted by 4100+ Shopify subscription brands
+Lilac St. Curls Up 72.7% More Revenue with Loop
+"Loop delivered excellent white glove support for migrating over thousands of subscribers for our customer build a box subscription with tiered volume discounts. Where off the shelf functionality was not available, Loop provided great service for building the custom components that we needed."
+5X
+growth in subscribers
+17%
+blended save rate with retention strategies
+Build your own bundles
+Empower customers to create personalized subscription boxes with products they love. Control quantities and guide selection for a custom experience
+Category-based selection
+Organize products into intuitive groups (breakfast, lunch, dinner) with min/max limits per category
+Image-based navigation
+Visual category selection for intuitive shopping
+Smart filtering
+Multi-facet filters (tags, metafields, variants) help customers find favorites fast
+Buy more, save more bundles
+Incentivize larger orders with tiered pricing
+
+Flexible discount tiers
+Set custom thresholds and discount percentages (Buy 4 Save 10%, Buy 8 Save 30%)
+Value-based pricing
+Create subscription value flows that replicate bundle-like discounting without formal bundle SKUs
+Direct checkout routing
+ Send customers straight to checkout or custom upsell pages after bundle creation
+Edit from cart
+Allow customers to modify their bundle without starting over, boosting conversion rates
+Preset bundles
+Fixed-price options
+Fixed-price options
+Set bundle prices independent of individual product costs
+Variant flexibility
+Allow customers to swap between variants within preset bundles
+Bulk updates
+Push content or pricing changes to all active subscriptions in one click
+Split bundle capability
+Convert starter kit bundles into individual product subscriptions while maintaining discounts
+Results that speak for themselves
+Achieved 3X subscription growth
+73.5% increase in subscription revenue over 9 months - from 5% to 28.6% of total revenue with Loop Subscriptions
+Connor Westby
+Co-Founder & Director, NutriPaw
+Default subscription strategy
+Increased first-time subscription orders from 4% to 18-20% by making subscribe & save the default option
+Widget optimization impact
+Stacked savings, flexibility messaging, and value proposition drove significant conversion improvements
+Reactivation success rate
+40% of canceled subscribers returned through targeted win-back campaigns with one-click reactivation
+OSEA Malibu cut churn in half
+Reduced churn from 10% to 5% in 6 months while increasing upsell revenue from 4.5% to 6.8% with Loop Subscriptions
+OSEA Malibu Team
+Premium Clean Beauty Brand
+Visual rewards journey
+Strengthened subscriber engagement by making rewards milestones visible, reducing cancellation clicks significantly
+Personalized cancellation flows
+
+Achieved 3% save rate through custom messaging based on order history, CLTV, and tailored alternatives for each cancellation reason
+
+Tiered discount strategy
+Targeted high-LTV subscribers with exclusive offers and custom messaging, making loyal customers feel truly valued
+Achieved API-powered growth
+18% YTD subscription revenue growth ($1.16M) and 36% cancellation save rate through comprehensive API integration with Loop
+Ketochow Team
+Migrated from Skio
+Advanced bundle builder
+White-labeled BYOB experience with incremental discount structure and intuitive selection interface for personalized product bundles
+Enhanced customer portal
+Personalized dashboard with simplified subscription management tools and actionable insights reducing support call volume
+Comprehensive API integration
+Leveraged 30+ API endpoints with REST and GraphQL capabilities for full control over subscription processing and real-time pricing
+Live Bearded scaled subscriptions 4X
+Increased subscription revenue from 5% to 20% of total revenue in 9 months while maintaining 3% average churn rate
+Anthony Mink
+Founder, Live Bearded
+Default subscription strategy
+Made subscriptions the default option on product pages, resulting in 130% growth in subscription conversions with no impact on site conversion
+Dedicated benefits page
+Achieved 9% save rate by interrupting cancellation process with subscription perks, pushing churn further down the funnel
+Visual rewards journey
+Reduced first-order cancellations from 50% to 40% by showcasing clear subscription perks in the customer portal
+Mammaly maximized subscriber engagement
+30% of subscribers updated payment methods via Quick Actions and 18% reactivation rate through seamless customer experience with Loop
+Mammaly Team
+Loop Flows with rewards journey
+Created subscriber engagement with rewards at 3rd, 4th, 6th, and 9th orders, reducing second-order churn and overall churn rates
+Quick Actions functionality
+30% of subscribers updated payment methods seamlessly, while 18% of reactivations were facilitated through streamlined user experience
+Custom portal with product carousel
+Early access to new products for subscribers with "Product of the Month" highlights to increase AOV and reduce shipping costs
+Built for Scale,
+Loved by Customers
+Benefits for your brand
+Zero-code setup
+Full customization without coding knowledge
+Real-time analytics
+Track subscription behavior with full clarity.
+Smarter revenue control
+Auto-pause rules and churn prevention built in.
+Benefits for your customer
+Intuitive, mobile-first portal
+Clean, flexible, and beautifully simple.
+Self-serve everything
+From pausing to swapping, it’s all one click.
+Transparent experience
+Order history, delivery schedules, and changes.
+Ready to scale your subscription business?
+Join 4,100+ Shopify subscription brands on Loop.
+Talk to sales
+Product
+Acquire
+Retain
+Manage
+Features
+Loop Flows
+Cancellation Flows
+Dunning Management
+Bundles
+Customer Portal
+Upsell & Cross Sell
+Get Started
+Migration
+Integrations
+Pricing
+Compare
+Loop vs. Recharge
+Loop vs. Skio
+Loop vs. Stay AI
+Loop vs. Ordergroove
+Resources
+Blogs
+Events
+Merchant’s features templates
+Success Stories
+Case Studies
+Wall of Love
+Partners
+Partners
+Agency Partner Directory
+Support
+Help Center
+Status
+Developer hub
+View Demo Store
+Subscribe for latest updates
+Get subscription insights in your inbox
+Careers
+Terms of Service
+Cookie Policy
+Privacy Policy
+California ARL
+Sitemap
+© Loop Solutions 2021 - 2026. All rights reserved.
+Back to top

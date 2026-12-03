@@ -1,0 +1,199 @@
+URL: https://www.loopwork.co/pricing
+TITLE: Loop Subscriptions Pricing: From $99/mo, $0 Per-Order Fees
+DESCRIPTION: Loop Subscriptions pricing for Shopify: plans from $99/mo with $0 per-order fees and free migration. Compare Starter, Pro & Enterprise plans.
+
+Scale your subscriptions. Not your fees
+
+Transparent Loop Subscriptions pricing for Shopify — flat monthly plans, $0 per-order fees, free migration.
+
+Starter
+
+For brands launching subscriptions
+
+$99
+/month
+Transaction 1.0%
+15¢ per loyalty order
+Start 14 days free trial
+KEY FEATURES INCLUDE
+Failed payment recovery
+Cancellation prevention
+Self-serve customer portal
+Subscription bundles
+Out-of-stock protection
+30+ integrations
+BEST VALUE
+Pro
+
+For brands scaling subscriptions
+
+MOST CHOSEN
+$399
+/month
+Transaction 0.75%
+10¢ per loyalty order
+Book a demo
+EVERYTHING IN STARTER, PLUS
+Dedicated CSM
+Surprise & delight flows
+Run targeted campaigns
+Prepaid & gifting
+Multi-language portal capability
+API & webhooks access
+Enterprise
+
+For brands operating at scale
+
+Let's talk
+Transaction Negotiable
+Contact sales
+EVERYTHING IN PRO, PLUS
+Volume-based pricing
+Custom development
+Custom contract terms
+Tailored onboarding & support
+COMPARE LOOP SUBSCRIPTIONS PLANS
+See exactly what's included in each plan.
+Loop feature availability by plan: Starter, Pro, and Enterprise
+FEATURE
+WHAT YOU GET
+STARTER
+PRO
+ENTERPRISE
+01
+Retention
+
+Where most of the LTV math happens.
+
+Loyalty
+NEW
+Built natively into cancellation flows, portal, and storefront — for better loyalty redemption.
+Pricing varies by plan, see above.
+Included
+Included
+Included
+Streaks
+NEW
+Reward subscribers for ordering consistently on time
+Not included
+Included
+Included
+Mystery rewards
+NEW
+Surprise reward when a subcriber logs into the portal
+Not included
+Included
+Included
+Subscriber reward journey
+Reward subscribers for staying longer
+Not included
+Included
+Included
+Automation flows
+Automate subscriber journeys without writing code
+Not included
+Included
+Included
+Personalized cancellation flows
+Save more subscribers with targeted offers
+Included
+Included
+Included
+Show all 72 more features ↓
+Trusted by leading Shopify brands
+Migration fully managed
+
+Switching from the current platform is a guided transition - not a
+project you have to run yourself
+
+ANNUALIZED SUBSCRIPTION REVENUE PROCESSED
+$6B+
+SHOPIFY SUBSCRIPTION BRANDS
+4100+
+MIGRATIONS TO LOOP
+1500+
+SHOPIFY APP STORE RATING
+5
+★
+White-glove migration. Fully managed by loop end to end.
+See how it works
+FAQ
+Everything before
+you book the call.
+How much does Loop cost?
+
+Loop has four plans: Free Forever (up to 50 active subscriptions), Starter ($99/month + 1.0% per transaction, no per-order fee), Pro ($399/month + 0.75% per transaction, no per-order fee), and Enterprise (custom pricing). All paid plans are billed month-to-month with a 14-day free trial.
+
+Does Loop charge a per-order fee?
+
+No. Loop's paid plans charge a percentage of transaction volume (1.0% on Starter, 0.75% on Pro) with no per-order flat fee. At 10,000 subscription orders/month and $50 AOV, Loop Pro works out to approximately $4,149/month.
+
+Does Loop charge setup fees, migration fees, or hidden charges?
+
+No. Loop does not charge setup, migration, or onboarding fees. White-glove migration is included on every paid plan, and payment processing fees (Stripe, PayPal, Braintree, Authorize.net, Shopify Payments) are handled directly by the payment processor. See how migration works on Loop →
+
+Does Loop charge for add-ons or have hidden fees?
+
+No. Loop's published pricing includes all core features at each tier — bundles, cancellation flows, smart dunning, customer portal, analytics, and dedicated CSM on Pro plans — with no separate add-on charges.
+
+What kind of support does Loop offer?
+
+Loop offers chat support for all users. Pro plans include a dedicated Customer Success Manager and a shared Slack channel. As of May 2026, Loop holds a
+5 star rating across 800+ Shopify App Store reviews.
+
+What will Loop cost at my order volume?
+
+Loop's paid plans are $99/month + 1.0% (Starter) and $399/month + 0.75% (Pro), with no per-order flat fee on either tier. At 10,000 subscription orders/month and $50 AOV, Loop Pro works out to approximately $4,149/month — month-to-month billing, no term commitment. See full comparison →
+
+See what Loop looks like
+for your brand.
+
+Book a call and we'll walk through your monthly cost on Loop and how a
+switch would work for your setup — no pressure, no pitch.
+
+Book a demo ->
+Product
+Acquire
+Retain
+Manage
+Features
+Loop Flows
+Cancellation Flows
+Dunning Management
+Bundles
+Customer Portal
+Upsell & Cross Sell
+Get Started
+Migration
+Integrations
+Pricing
+Compare
+Loop vs. Recharge
+Loop vs. Skio
+Loop vs. Stay AI
+Loop vs. Ordergroove
+Resources
+Blogs
+Events
+Merchant’s features templates
+Success Stories
+Case Studies
+Wall of Love
+Partners
+Partners
+Agency Partner Directory
+Support
+Help Center
+Status
+Developer hub
+View Demo Store
+Subscribe for latest updates
+Get subscription insights in your inbox
+Careers
+Terms of Service
+Cookie Policy
+Privacy Policy
+California ARL
+Sitemap
+© Loop Solutions 2021 - 2026. All rights reserved.
+Back to top
