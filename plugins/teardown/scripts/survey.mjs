@@ -78,8 +78,9 @@ const mpage = await mctx.newPage();
 const popups = []; ctx.on('page', (p) => { if (p !== page) popups.push(p); });
 const t0 = Date.now();
 const steps = [];
-const brands = new Set([host0.split('.').slice(-2, -1)[0]]);
-let blockedReason, stack = {}, navMap = [], signupEnd = null, robots = [];
+const brandOf = (h) => { const l = h.replace(/^www\./, '').split('.'); return l.length >= 2 && !/^\d+$/.test(l.at(-1)) ? l.at(-2) : l.join('.'); };
+const brands = new Set([brandOf(host0)]);
+let blockedReason, stack = {}, navMap = [], signupEnd = null, robots = [], appFirst = false, marketingEntry = null;
 
 const settle = async (p, ms = 1500) => { await p.waitForLoadState('domcontentloaded').catch(() => {}); await p.waitForTimeout(ms); };
 async function dismissBanners(p) {
@@ -189,6 +190,33 @@ async function navLinks(p) {
 }
 const sameBrand = (u) => { try { const h = new URL(u).hostname; return [...brands].some((b) => h.includes(b)); } catch { return false; } };
 
+
+// What an app-first product shows before any sign-up: its prompt box, its buttons, any sign-up panel text.
+async function appSurface(p) {
+  return p.evaluate(() => {
+    const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim();
+    const vis = (e) => { const r = e.getBoundingClientRect(); const st = getComputedStyle(e); return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none'; };
+    const inputs = [...document.querySelectorAll('input,textarea,[contenteditable=true]')].filter(vis).map((e) => clean(e.getAttribute('placeholder') || e.getAttribute('aria-label') || e.getAttribute('data-placeholder') || '')).filter(Boolean).slice(0, 6);
+    const buttons = [...new Set([...document.querySelectorAll('button,a[role=button],[role=tab]')].filter(vis).map((e) => clean(e.innerText || e.getAttribute('aria-label') || '')).filter((t) => t.length > 1 && t.length < 40))].slice(0, 30);
+    const dialog = clean(document.querySelector('[role=dialog]:not([hidden])')?.innerText ?? '').slice(0, 400) || null;
+    return { inputs, buttons, dialog };
+  }).catch(() => ({ inputs: [], buttons: [], dialog: null }));
+}
+// URLs the site lists for crawlers: robots.txt Sitemap lines, /sitemap.xml, and one level of sitemap index.
+async function loadSitemapUrls(origin) {
+  const get = async (u) => { try { const r = await fetch(u, { headers: { 'user-agent': 'TeardownEngine/0.1' }, signal: AbortSignal.timeout(8000) }); return r.ok ? await r.text() : ''; } catch { return ''; } };
+  const locs = (x) => [...x.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  const robotsTxt = await get(new URL('/robots.txt', origin));
+  const roots = [...new Set([...robotsTxt.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1]).concat([new URL('/sitemap.xml', origin).href]))].slice(0, 3);
+  const urls = new Set(); let children = 0;
+  for (const r of roots) {
+    const x = await get(r); if (!x) continue;
+    if (/<sitemapindex/i.test(x)) { for (const c of locs(x).slice(0, 6)) { children++; for (const u of locs(await get(c))) { urls.add(u); if (urls.size > 3000) break; } } }
+    else for (const u of locs(x)) { urls.add(u); if (urls.size > 3000) break; }
+  }
+  return [...urls];
+}
+
 async function record(p, kind, via, keepChrome = false) {
   const n = steps.length + 1;
   await lazyScroll(p);
@@ -207,12 +235,12 @@ try {
   robots = await loadRobots(new URL(startUrl).origin);
   const homeResp = await page.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await settle(page, 2000); await dismissBanners(page);
-  brands.add(new URL(page.url()).hostname.replace(/^www\./, '').split('.').slice(-2, -1)[0]);
+  brands.add(brandOf(new URL(page.url()).hostname));
   const links = await navLinks(page);
   const triggers = await page.locator('header [aria-haspopup], header button[aria-expanded], nav button[aria-expanded]').all().catch(() => []);
   for (const t of triggers.slice(0, 8)) { await t.hover({ timeout: 500 }).catch(() => {}); await page.waitForTimeout(150); } // lazy mega-menus
   await page.mouse.move(2, 2); await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(400);
-  const all = [...new Map([...links, ...(await navLinks(page))].map((l) => [l.href, l])).values()];
+  let all = [...new Map([...links, ...(await navLinks(page))].map((l) => [l.href, l])).values()];
   const headers = homeResp ? homeResp.headers() : {};
   stack = await page.evaluate(() => ({
     generator: document.querySelector('meta[name=generator]')?.content ?? null,
@@ -224,8 +252,43 @@ try {
   await mpage.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}); await settle(mpage); await dismissBanners(mpage);
   await shot(mpage, path.join(outDir, 'step-1-mobile.jpg')); home.mobileScreenshot = 'step-1-mobile.jpg';
 
+    // ---- 1b. Thin navigation? Many products open straight into the app. Find the marketing site, and keep what the product itself shows.
+  const homeOrigin = new URL(page.url()).origin;
+  const useful = (ls) => ls.filter((l) => sameBrand(l.href) && !SKIP.test(l.href + ' ' + l.label) && KINDS.some(([, re]) => re.test(new URL(l.href).pathname + ' ' + l.label))).length;
+  const homeTextLen = fs.readFileSync(path.join(outDir, home.textFile), 'utf8').length;
+  appFirst = useful(all) < 4 || homeTextLen < 1500;
+  if (appFirst) {
+    home.appSurface = await appSurface(page);
+    const sm = (await loadSitemapUrls(homeOrigin)).filter((u) => sameBrand(u) && !disallowed(robots, u));
+    const ENTRY = ['/hub', '/product', '/products', '/platform', '/features', '/solutions', '/enterprise', '/pricing', '/plans', '/about', '/company', '/customers', '/learn', '/blog'];
+    const fromMap = sm.map((u) => new URL(u)).filter((u) => u.origin === homeOrigin && ENTRY.includes(u.pathname.replace(/\/+$/, ''))).map((u) => u.pathname.replace(/\/+$/, ''));
+    const tries = [...new Set([...fromMap, ...ENTRY])].slice(0, 9);
+    let best = null;
+    for (const pa of tries) {
+      const href = new URL(pa, homeOrigin).href; if (disallowed(robots, href)) continue;
+      const resp = await page.goto(href, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => null);
+      if (!resp || resp.status() >= 400 || !new URL(page.url()).pathname.startsWith(pa)) continue; // must land where asked, not bounce to login or the app
+      await settle(page, 1500); await dismissBanners(page);
+      const body = (await page.locator('body').innerText().catch(() => '')) ?? '';
+      if (body.length < 1200 || /too many requests|access denied|just a moment/i.test(body.slice(0, 200))) continue;
+      const ls = await navLinks(page); const score = useful(ls);
+      if (score >= 4) { best = { href: page.url(), links: ls, score }; break; }
+      if (!best || score > best.score) best = { href: page.url(), links: ls, score };
+    }
+    if (best && best.score >= 2) {
+      marketingEntry = best.href;
+      await page.goto(marketingEntry, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {}); await settle(page, 1500); await dismissBanners(page);
+      for (const t of (await page.locator('header [aria-haspopup], header button[aria-expanded], nav button[aria-expanded]').all().catch(() => [])).slice(0, 8)) { await t.hover({ timeout: 500 }).catch(() => {}); await page.waitForTimeout(150); }
+      await page.mouse.move(2, 2); await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(400);
+      const entryLinks = [...best.links, ...(await navLinks(page))];
+      const mapLinks = sm.map((u) => { const x = new URL(u); return { label: x.pathname.split('/').filter(Boolean).pop()?.replace(/[-_]/g, ' ') ?? '', href: x.href, area: 'sitemap' }; }).filter((l) => l.label && KINDS.some(([, re]) => re.test(new URL(l.href).pathname))).slice(0, 80);
+      all = [...new Map([...all, ...entryLinks, ...mapLinks].map((l) => [l.href, l])).values()];
+      await record(page, 'marketing-home', `marketing site found at ${new URL(marketingEntry).pathname}`);
+    }
+  }
+
   // ---- 2. Discover
-  const origin = new URL(page.url()).origin;
+  const origin = homeOrigin;
   const cand = all.filter((l) => sameBrand(l.href) && !SKIP.test(l.href + ' ' + l.label) && !disallowed(robots, l.href)
     && !(new URL(l.href).pathname === '/' && new URL(l.href).hostname.replace(/^www\./, '') === host0) && !/^(dashboard|admin|accounts?)\./i.test(new URL(l.href).hostname));
   const kindOf = (l) => { const pa = new URL(l.href).pathname; if (/^\/(blog|articles?)\//i.test(pa)) return 'resources'; for (const [k, re] of KINDS) if (re.test(pa + ' ' + l.label)) return k; return null; };
@@ -303,16 +366,21 @@ try {
     signupEnd = { state: classifyEnd(s.form), url: s.url, clicks: funnelClicks, from: funnelStart, ...s.form };
     if (wall) { s.note = 'Stopped here: the page asks for an email or password. Nothing is typed.'; break; }
   }
+  if (!signupEnd || signupEnd.state === 'no-navigation') { // app-first products often sign you up in a panel on the page itself
+    await page.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}); await settle(page, 3000); await dismissBanners(page);
+    const f = await describeForm(page);
+    if (f.alternatives.length || f.fields.length) signupEnd = { state: f.fields.length ? classifyEnd(f) : 'inline-signup-panel', from: 'home-panel', clicks: 0, ...f };
+  }
   if (!signupEnd) signupEnd = { state: 'no-signup-path' };
 } catch (e) { blockedReason = 'survey error: ' + String(e.message).slice(0, 140); }
 await browser.close();
 
 const survey = {
-  tool: 'teardown-engine 0.1.0',
+  tool: 'teardown-engine 0.1.1',
   site: { host: host0, url: startUrl, surveyedAt: new Date().toISOString().slice(0, 10) },
   mode: lite ? 'lite' : 'full', status: steps.length ? 'captured' : 'blocked',
   ...(blockedReason ? (steps.length ? { signupNote: blockedReason } : { blockedReason }) : {}),
-  robotsDisallowRules: robots.length, durationSec: Math.round((Date.now() - t0) / 1000),
+  appFirst, marketingEntry, robotsDisallowRules: robots.length, durationSec: Math.round((Date.now() - t0) / 1000),
   signupEnd, steps, navMap, stack
 };
 fs.writeFileSync(path.join(outDir, 'survey.json'), JSON.stringify(survey, null, 2));

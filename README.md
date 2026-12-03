@@ -59,6 +59,7 @@ Limits: one page per watched URL; pages that rotate content (testimonials, banne
 
 - Public pages, logged out. It never creates an account, types into a form, or buys anything. The sign-up step is observed (what the form asks for, which alternatives it offers, what consent text appears) and then it stops.
 - It honours `robots.txt` for every page it chooses to visit, paces its requests, identifies itself in the user agent (`TeardownEngine/0.1`), and caps itself at 16 pages.
+- Products that open straight into the app (no marketing navigation) are detected. The survey finds the marketing site on its own through the sitemap and common paths such as `/hub`, and the report judges the product's own screen and its marketing separately.
 - If a site rate-limits or blocks it, it records that and stops; it does not work around it.
 - Keep your own employer's internal material out of any teardown. The tool only reads what a stranger could see.
 

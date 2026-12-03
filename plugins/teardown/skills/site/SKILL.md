@@ -29,11 +29,22 @@ node "$SCRIPTS/survey.mjs" "<url>" --out teardowns/<host>        # ~14 pages, ab
 node "$SCRIPTS/survey.mjs" "<url>" --out teardowns/<host> --lite # ~6 pages, when the user wants it quick
 ```
 
-It writes `survey.json` (pages, nav map, measured design and merchandising signals, sign-up outcome), `page-N.txt` (the text of each page) and `step-N.jpg`. If `status` is `blocked`, or fewer than 3 pages were captured, report that and stop.
+It writes `survey.json` (pages, nav map, measured design and merchandising signals, sign-up outcome), `page-N.txt` (the text of each page) and `step-N.jpg`. If `status` is `blocked`, report that and stop. If fewer than 3 pages were captured and `appFirst` is not true, report that and stop.
+
+Some products open straight into the app instead of a marketing page. The survey detects this (`appFirst: true` in `survey.json`), looks for the marketing site itself (via the sitemap and conventional paths such as `/hub`, `/product`, `/pricing`), and records what the product shows a first-time visitor (`appSurface` on the home step). `marketingEntry` says where the marketing site was found, if it was.
 
 ## 3. Read before you write
 
 Read `survey.json`, then every `page-N.txt`. Look at the home screenshot and the pricing screenshot if you can. Do not write from memory of the company: write from these files. Anything you "know" about the company that is not on these pages does not go in the report.
+
+## 3b. If `appFirst` is true: judge the product by its value proposition
+
+A product-first site has two surfaces and a stranger meets the first one first. Treat them separately and say which is which.
+
+- **The product's own screen** (home step: the page text and `appSurface`: prompt-box text, buttons, sign-up options). Ask what a first-time visitor can tell about what it does, who it is for, and what to do next, without any marketing. Put this in `firstLook`, and in `positioning` under a point that starts "On its own screen:".
+- **The marketing site** (`marketingEntry` and the pages found from it). Put what it claims in `positioning`, `offerings`, `pricing`, `platform` and `company` as usual, under points that start "On the marketing site:". Where the two disagree or one is silent (for example the app never mentions its price), say so: that gap is often the most useful finding.
+- **Sign-up** may be an inline panel rather than a button (`signupEnd.state` of `inline-signup-panel`, or `email-capture` reached from the pricing page). Describe what the panel offers (providers, email) and what it does not say (price, plan, what you get).
+- If no marketing site was found (`marketingEntry` is null), write the teardown from the app surface alone, put "no public marketing site found" under `gaps` in every section that depends on one, and lower `confidence` accordingly.
 
 ## 4. Write `teardowns/<host>/teardown.json`
 
