@@ -25,7 +25,7 @@ const watchFile = path.join(dir, 'watchlist.json');
 // ---------- pure helpers (exported for tests) ----------
 export const PRICE_RE = /(?:US)?[$€£]\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:\/|per)\s?[a-z]+)?|\b\d+(?:\.\d+)?\s?%|\b\d+¢/gi;
 const stripC = (t) => t.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/([$€£])\s+(?=\d)/g, '$1');
-export const specifics = (t) => stripC(t).match(/[$€£]\d[\d]*(?:\.\d+)?|\d+(?:\.\d+)?(?:%|¢)|\d+\.\d+|\b\d{3,}\b/g) ?? [];
+export const specifics = (t) => stripC(t).match(/[$€£]\d[\d]*(?:\.\d+)?[kmb]?\b|\d+(?:\.\d+)?(?:%|¢)|\d+\.\d+|\b\d{3,}\b/g) ?? [];
 const normLine = (l) => l.replace(/\s+/g, ' ').trim();
 const priceTokens = (l) => (l.match(PRICE_RE) ?? []).map((t) => stripC(t).replace(/\s+/g, ''));
 const shape = (l) => normLine(l).replace(PRICE_RE, '#').toLowerCase(); // the line with its prices blanked
@@ -143,6 +143,7 @@ const slug = (url) => new URL(url).hostname.replace(/^www\./, '').split('.').sli
 const snapDates = (id) => { const d = path.join(dir, 'snapshots', id); return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort() : []; };
 const loadSnap = (id, date) => readJson(path.join(dir, 'snapshots', id, `${date}.json`));
 
+const has = (corpus, tok) => new RegExp('(?<![\\d.])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|\\.\\d*[1-9]|[kmb]\\b)').test(corpus); // whole-figure match: $9 must not match $99 or $9.50, but $15 may match $15.00 and $100 must not match $100K
 // ---------- verify commentary ----------
 // reports/<date>/<id>.commentary.json = { headline, items: [{ observation, soWhat }], tests?: [...] }
 // Every price, percentage and count in the commentary must appear in the old or new snapshot of that page.
@@ -151,7 +152,7 @@ export function verifyCommentary(id, date, commentary, prevSnap, nextSnap) {
   const corpus = stripC(JSON.stringify(prevSnap ?? {}) + ' ' + JSON.stringify(nextSnap ?? {}));
   const strings = [commentary.headline, ...(commentary.items ?? []).flatMap((i) => [i.observation, i.soWhat]), ...(commentary.tests ?? []).flatMap((t) => Object.values(t))].filter(Boolean).map(String);
   if (!commentary.headline) problems.push(`${id}: headline missing`);
-  for (const s of strings) for (const tok of specifics(s)) if (!corpus.includes(tok)) problems.push(`${id}: commentary cites "${tok}", which is in neither snapshot: "${s.slice(0, 70)}"`);
+  for (const s of strings) for (const tok of specifics(s)) if (!has(corpus, tok)) problems.push(`${id}: commentary cites "${tok}", which is in neither snapshot: "${s.slice(0, 70)}"`);
   return problems;
 }
 

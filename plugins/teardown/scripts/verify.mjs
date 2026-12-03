@@ -16,8 +16,9 @@ export const SECTION_IDS = ['positioning', 'offerings', 'pricing', 'merchandisin
 
 const norm = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
 const stripC = (t) => t.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/([$€£])\s+(?=\d)/g, '$1'); // "$" then "17" on separate lines, and 1,000 vs 1000
-const specifics = (t) => stripC(t).match(/[$€£]\d[\d]*(?:\.\d+)?|\d+(?:\.\d+)?(?:%|¢)|\d+\.\d+|\b\d{3,}\b|#[0-9a-f]{6}/g) ?? [];
+const specifics = (t) => stripC(t).match(/[$€£]\d[\d]*(?:\.\d+)?[kmb]?\b|\d+(?:\.\d+)?(?:%|¢)|\d+\.\d+|\b\d{3,}\b|#[0-9a-f]{6}/g) ?? [];
 
+const has = (corpus, tok) => new RegExp('(?<![\\d.])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|\\.\\d*[1-9]|[kmb]\\b)').test(corpus); // whole-figure match: $9 must not match $99 or $9.50, but $15 may match $15.00 and $100 must not match $100K
 export function verify(dir) {
   const problems = [];
   const fail = (m) => problems.push(m);
@@ -47,7 +48,7 @@ export function verify(dir) {
     if (!c.text || !pageText[c.step]?.includes(norm(c.text))) fail(`claim not found verbatim on page ${c.step}: "${(c.text ?? '').slice(0, 70)}"`);
   }
   const corpus = stripC(Object.values(pageText).join(' ') + ' ' + JSON.stringify((survey.steps ?? []).map((s) => s.signals ?? {})) + ' ' + JSON.stringify(survey.navMap ?? []));
-  const check = (where, str) => { for (const tok of specifics(String(str))) if (!corpus.includes(tok)) fail(`${where} cites "${tok}", which is not in the captured pages or signals: "${String(str).slice(0, 70)}"`); };
+  const check = (where, str) => { for (const tok of specifics(String(str))) if (!has(corpus, tok)) fail(`${where} cites "${tok}", which is not in the captured pages or signals: "${String(str).slice(0, 70)}"`); };
   check('firstLook', td.firstLook ?? ''); check('signupPath', td.signupPath ?? '');
   for (const s of secs) for (const str of [s.summary, ...(s.keyPoints ?? []), ...(s.table?.rows?.flat() ?? []), ...(s.gaps ?? [])]) check(s.id, str);
   for (const h of td.hypotheses ?? []) for (const k of ['observation', 'hypothesis', 'test', 'metric', 'guardrail']) { if (!h[k]) fail(`hypothesis missing "${k}"`); else check('hypothesis', h[k]); }

@@ -30,6 +30,8 @@ const good = { headline: 'Pro moved from $399 to $449', items: [{ observation: '
 t('commentary that quotes real prices passes', verifyCommentary('acme', 'd', good, base, next).length === 0);
 t('commentary with derived arithmetic fails', verifyCommentary('acme', 'd', { headline: 'Pro up by $50', items: [] }, base, next).length === 1);
 t('commentary with an invented percentage fails', verifyCommentary('acme', 'd', { headline: 'Pro up', items: [{ observation: 'A 12.5% rise.', soWhat: 'x' }] }, base, next).length === 1);
+t('a prefix of a real price is rejected ($39 vs $399)', verifyCommentary('acme', 'd', { headline: 'Pro at $39', items: [] }, base, next).length === 1);
+t('a price shown with trailing zeros still matches ($29 vs $29.00)', verifyCommentary('acme', 'd', { headline: 'Starter at $29', items: [] }, snap({ lines: ['Starter $29.00 /month'] }), snap({ lines: ['Starter $29.00 /month'] })).length === 0);
 t('commentary without a headline fails', verifyCommentary('acme', 'd', { items: [] }, base, next).length === 1);
 
 console.log(failures ? `${failures} failing` : 'all passed');

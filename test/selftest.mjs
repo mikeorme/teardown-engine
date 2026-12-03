@@ -25,6 +25,8 @@ const sec = (c, id) => c.sections.find((s) => s.id === id);
 expect('the shipped example passes', good, null);
 expect('an invented price is rejected', mutate((c) => { sec(c, 'pricing').keyPoints.push('Pro costs $249 a month.'); }), '$249');
 expect('derived arithmetic is rejected', mutate((c) => { sec(c, 'pricing').keyPoints.push('Pro costs $300 more than Starter.'); }), '$300');
+expect('a figure that is only a prefix of a real one is rejected ($9 vs $99)', mutate((c) => { sec(c, 'pricing').keyPoints.push('Starter costs $9 a month.'); }), '$9')
+expect('a figure is rejected when the page shows more decimals ($399 vs $399.50)', mutate((c) => { sec(c, 'pricing').keyPoints.push('Pro costs $3 a month.'); }), '$3')
 expect('an invented percentage is rejected', mutate((c) => { sec(c, 'merchandising').summary += ' It reports 41% higher conversion.'; }), '41%');
 expect('an invented hex colour is rejected', mutate((c) => { sec(c, 'design').keyPoints.push('Accent is #123456.'); }), '#123456');
 expect('an invented quote is rejected', mutate((c) => { c.claims.push({ step: 1, text: 'We are the best in the world', note: 'x' }); }), 'not found verbatim');
