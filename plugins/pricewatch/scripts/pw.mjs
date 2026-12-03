@@ -87,7 +87,8 @@ async function robotsAllows(url) {
 
 async function snapshotAll(items) {
   const here = path.resolve(import.meta.dirname, '..');
-  const { chromium } = await import(pathToFileURL(path.join(here, 'node_modules/playwright/index.mjs')).href);
+  const local = path.join(here, 'node_modules/playwright/index.mjs');
+  const { chromium } = await import(fs.existsSync(local) ? pathToFileURL(local).href : 'playwright'); // plugin install first, else the host project's playwright
   const browser = await launch(chromium);
   const base = await (await browser.newContext()).newPage().then((p) => p.evaluate(() => navigator.userAgent));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, userAgent: base + ' PricingWatch/0.1 (public-pages research; +https://github.com/mikeorme/teardown-engine)' });
