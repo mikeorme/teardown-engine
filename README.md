@@ -1,5 +1,7 @@
 # Teardown Engine
 
+Two Claude Code plugins for competitive work that has to be right: **teardown** (survey a site, write it up) and **pricewatch** (watch a pricing page, report what changed). Both share one rule: no number in a report that isn't in the saved pages.
+
 A Claude Code plugin that tears down a public website the way a product marketer would, and **refuses to publish a number it didn't read on the page**.
 
 ```
@@ -41,6 +43,18 @@ First run installs Playwright and a Chromium build next to the plugin's scripts 
 
 Output lands in `teardowns/<host>/`: `teardown.html` (open it), `teardown.md` (paste it), `teardown.json`, `survey.json`, `page-N.txt` and `step-N.jpg`.
 
+## Pricing Watch: what changed on their pricing page
+
+```
+/plugin install pricewatch@teardown-engine
+/pricewatch:add https://example.com/pricing --label "Example"
+/pricewatch:check        # weekly, or whenever you ask "what changed?"
+```
+
+`add` stores a baseline snapshot under `./pricewatch/`. `check` re-snapshots every watched page and diffs it against the last one with a deterministic script: **repriced** lines (same sentence, new number), added or removed price lines, promos, badges, billing toggles, plan-card count, headings and calls to action. Claude then writes a short "what it may mean" for pages that moved, and the same verifier idea applies: any price or percentage in the commentary must appear in the old or new snapshot, so "Pro went from $349 to $399" passes and "a $50 increase" does not.
+
+Limits: one page per watched URL; pages that rotate content (testimonials, banners) are flagged as noisy rather than over-read; blocked or empty pages are reported, never saved as a "change". Snapshots are plain JSON, so keep `./pricewatch/` in git and read the history with your own tools. Both plugins carry their own copy of the browser code so each installs on its own.
+
 ## What it reads and what it won't do
 
 - Public pages, logged out. It never creates an account, types into a form, or buys anything. The sign-up step is observed (what the form asks for, which alternatives it offers, what consent text appears) and then it stops.
@@ -66,6 +80,9 @@ plugins/teardown/
   scripts/verify.mjs                 the honesty check
   scripts/render.mjs                 teardown.md + teardown.html
   scripts/setup.mjs                  one-time dependency install
+plugins/pricewatch/
+  skills/add, skills/check           /pricewatch:add, /pricewatch:check
+  scripts/pw.mjs                     snapshot, diff, verify commentary, digest
 examples/loopwork/                   a real run, end to end
 test/selftest.mjs                    planted-error tests for the verifier
 ```
@@ -74,12 +91,12 @@ test/selftest.mjs                    planted-error tests for the verifier
 
 The survey engine comes from the [Merchant Growth Lab](https://mikeorme.github.io/merchant-growth-lab/), a personal project that has surveyed and written up merchant-growth sites daily. This repo packages that method as a plugin anyone can run on their own targets.
 
-Next, in order of what I'd want most: change tracking (re-survey and diff, so "what moved on their pricing page this month" is a command), a side-by-side comparison of two teardowns, and an agent-readiness lens (can an AI agent find the price and buy?).
+Next: a side-by-side comparison of two teardowns, scheduled weekly digests, and an agent-readiness lens (can an AI agent find the price and buy?).
 
 ## Development
 
 ```
-npm test        # planted-error tests + claude plugin validate
+npm test        # planted-error tests for both plugins + claude plugin validate
 ```
 
 MIT licensed. Issues and pull requests welcome.

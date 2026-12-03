@@ -1,0 +1,8 @@
+{
+  "name": "pricewatch-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scripts behind the pricewatch plugin: snapshot public pricing pages and diff them.",
+  "dependencies": { "playwright": "^1.49.0" }
+}

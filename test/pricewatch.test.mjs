@@ -1,0 +1,36 @@
+// Pricing Watch tests. Uses an invented company ("Acme") so no real company is described by fixture data.
+//   node test/pricewatch.test.mjs
+import { diffSnapshots, verifyCommentary } from '../plugins/pricewatch/scripts/pw.mjs';
+
+let failures = 0;
+const t = (name, ok, detail = '') => { console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : detail); if (!ok) failures++; };
+const snap = (o = {}) => ({ id: 'acme', url: 'https://acme.example/pricing', capturedAt: '2026-01-01', planCards: 3, headings: ['Simple pricing'], ctas: ['Start free trial'], badges: ['MOST POPULAR'], promos: [], billingToggles: ['Monthly', 'Yearly'],
+  lines: ['Starter', '$29 /month', 'Pro $399 /month', 'Business $899 /month', 'Start free trial', 'Cancel any time'], ...o });
+
+const base = snap();
+t('identical snapshots report no change', diffSnapshots(base, snap({ capturedAt: '2026-01-08' })).significance === 'none');
+
+const up = diffSnapshots(base, snap({ capturedAt: '2026-01-08', lines: ['Starter', '$29 /month', 'Pro $449 /month', 'Business $899 /month', 'Start free trial', 'Cancel any time'] }));
+t('a changed price is detected as repriced, with old and new', up.significance === 'major' && up.repriced.length === 1 && up.repriced[0].from[0].startsWith('$399') && up.repriced[0].to[0].startsWith('$449'), JSON.stringify(up.repriced));
+
+const gone = diffSnapshots(base, snap({ capturedAt: '2026-01-08', lines: ['Starter', '$29 /month', 'Pro $399 /month', 'Start free trial', 'Cancel any time'] }));
+t('a removed plan price line is detected', gone.pricesRemoved.some((l) => l.includes('$899')), JSON.stringify(gone.pricesRemoved));
+
+const promo = diffSnapshots(base, snap({ capturedAt: '2026-01-08', promos: ['Limited time: 20% off annual plans'], billingToggles: ['Monthly'] }));
+t('a promo added and a billing toggle removed are minor changes', promo.significance === 'minor' && promo.promos.added.length === 1 && promo.billingToggles.removed.includes('Yearly'));
+
+const copy = diffSnapshots(base, snap({ capturedAt: '2026-01-08', lines: [...base.lines, 'Trusted by teams everywhere'] }));
+t('a copy-only change is not called a price change', copy.significance === 'copy-only');
+
+const noisy = diffSnapshots(base, snap({ capturedAt: '2026-01-08', lines: Array.from({ length: 60 }, (_, i) => `Review number ${i} says something`) }));
+t('a page that rewrites itself gets a noise warning', !!noisy.noiseWarning);
+
+const next = snap({ capturedAt: '2026-01-08', lines: ['Pro $449 /month'] });
+const good = { headline: 'Pro moved from $399 to $449', items: [{ observation: 'Pro now shows $449 a month.', soWhat: 'Reads as a price increase; the reason is not on the page.' }] };
+t('commentary that quotes real prices passes', verifyCommentary('acme', 'd', good, base, next).length === 0);
+t('commentary with derived arithmetic fails', verifyCommentary('acme', 'd', { headline: 'Pro up by $50', items: [] }, base, next).length === 1);
+t('commentary with an invented percentage fails', verifyCommentary('acme', 'd', { headline: 'Pro up', items: [{ observation: 'A 12.5% rise.', soWhat: 'x' }] }, base, next).length === 1);
+t('commentary without a headline fails', verifyCommentary('acme', 'd', { items: [] }, base, next).length === 1);
+
+console.log(failures ? `${failures} failing` : 'all passed');
+process.exit(failures ? 1 : 0);
