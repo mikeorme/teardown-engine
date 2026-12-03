@@ -40,22 +40,25 @@ const KINDS = [
   ['resources', /(blog|resources|learn|guides|academy|events|webinar|community|support|help|changelog|releases)/i, lite ? 0 : 1]
 ];
 
-// ---- robots.txt: honour Disallow rules for "*" (and our own UA token) on every page we choose to visit.
+// ---- robots.txt per RFC 9309: groups of consecutive User-agent lines; a group naming our own agent beats "*";
+// the longest matching pattern wins and Allow wins a tie. Checked on every page we choose to visit.
 async function loadRobots(origin) {
   try {
     const r = await fetch(new URL('/robots.txt', origin), { headers: { 'user-agent': 'TeardownEngine/0.1' }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return [];
-    const rules = []; let applies = false;
+    const groups = []; let cur = null, lastWasUA = false;
     for (const raw of (await r.text()).split(/\r?\n/)) {
-      const line = raw.replace(/#.*/, '').trim(); const m = line.match(/^([a-z-]+)\s*:\s*(.*)$/i); if (!m) continue;
+      const m = raw.replace(/#.*/, '').trim().match(/^([a-z-]+)\s*:\s*(.*)$/i); if (!m) continue;
       const k = m[1].toLowerCase(), v = m[2].trim();
-      if (k === 'user-agent') applies = v === '*' || /teardownengine/i.test(v);
-      else if (applies && k === 'disallow' && v) rules.push(v);
+      if (k === 'user-agent') { if (!lastWasUA || !cur) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasUA = true; continue; }
+      lastWasUA = false;
+      if (cur && (k === 'allow' || k === 'disallow') && v) cur.rules.push({ allow: k === 'allow', pat: v });
     }
-    return rules;
+    const own = groups.filter((g) => g.agents.some((a) => a !== '*' && 'teardownengine'.includes(a)));
+    return (own.length ? own : groups.filter((g) => g.agents.includes('*'))).flatMap((g) => g.rules);
   } catch { return []; }
 }
-const disallowed = (rules, u) => { try { const p = new URL(u); const target = p.pathname + p.search; return rules.some((r) => { const re = new RegExp('^' + r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')); return re.test(target); }); } catch { return false; } };
+const disallowed = (rules, u) => { try { const p = new URL(u); const target = p.pathname + p.search; let best = null; for (const r of rules) { const re = new RegExp('^' + r.pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')); if (!re.test(target)) continue; if (!best || r.pat.length > best.pat.length || (r.pat.length === best.pat.length && r.allow)) best = r; } return best ? !best.allow : false; } catch { return false; } };
 
 async function launch() {
   try { return await chromium.launch(); } catch (first) {
@@ -378,11 +381,11 @@ try {
 await browser.close();
 
 const survey = {
-  tool: 'teardown-engine 0.1.2',
+  tool: 'teardown-engine 0.1.3',
   site: { host: host0, url: startUrl, surveyedAt: new Date().toISOString().slice(0, 10) },
   mode: lite ? 'lite' : 'full', status: steps.length ? 'captured' : 'blocked',
   ...(blockedReason ? (steps.length ? { signupNote: blockedReason } : { blockedReason }) : {}),
-  appFirst, marketingEntry, robotsDisallowRules: robots.length, durationSec: Math.round((Date.now() - t0) / 1000),
+  appFirst, marketingEntry, robotsRules: robots.length, durationSec: Math.round((Date.now() - t0) / 1000),
   signupEnd, steps, navMap, stack
 };
 fs.writeFileSync(path.join(outDir, 'survey.json'), JSON.stringify(survey, null, 2));

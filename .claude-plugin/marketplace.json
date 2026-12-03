@@ -11,7 +11,7 @@
       "name": "teardown",
       "source": "./plugins/teardown",
       "description": "Survey a public website's nav, pricing and sign-up path, then write a teardown where every figure is verified against the captured pages.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "category": "research",
       "keywords": [
         "competitive-analysis",
@@ -23,7 +23,7 @@
       "name": "pricewatch",
       "source": "./plugins/pricewatch",
       "description": "Watch competitors' public pricing pages; get a change digest where every figure is verified against saved snapshots.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "research",
       "keywords": [
         "pricing",

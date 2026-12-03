@@ -1,5 +1,13 @@
 # Changelog
 
+## teardown 0.1.3 and pricewatch 0.1.1 (2026-12-02)
+
+**Fixed: robots.txt Allow rules were ignored** (issue #3). `/pricewatch:add https://chatgpt.com/pricing/` was refused as "disallowed by robots.txt", but chatgpt.com's robots.txt is an allow-list that ends in a blanket `Disallow: /` and explicitly allows `/pricing`. Both plugins only read `Disallow` lines.
+
+- robots.txt is now parsed per RFC 9309: Allow and Disallow, consecutive `User-agent` lines as one group, a group naming our own agent beats `*`, the longest matching pattern wins, Allow wins a tie, `*` and `$` supported.
+- pricewatch: a failed `add` no longer leaves a dead entry (a page with no baseline) in the watchlist.
+- Tests: 8 robots cases in `test/pricewatch.test.mjs`; the fake-site survey test now serves an allow-list robots.txt (it fails on 0.1.2).
+
 ## teardown 0.1.2 (2026-12-02)
 
 **Fixed: the company page could be a blog post in another locale** (issue #2). Found on the first real app-first survey (perplexity.ai picked `/ar-SA/hub/blog/about-the-...` as its company page).

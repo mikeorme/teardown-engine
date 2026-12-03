@@ -1,10 +1,17 @@
 {
   "name": "pricewatch",
   "description": "Watch competitors' public pricing pages. Snapshots them, diffs against the last snapshot, and writes a change digest where every figure is verified against the saved pages.",
-  "version": "0.1.0",
-  "author": { "name": "Mike Orme" },
+  "version": "0.1.1",
+  "author": {
+    "name": "Mike Orme"
+  },
   "homepage": "https://github.com/mikeorme/teardown-engine",
   "repository": "https://github.com/mikeorme/teardown-engine",
   "license": "MIT",
-  "keywords": ["pricing", "competitive-intelligence", "change-tracking", "monitoring"]
+  "keywords": [
+    "pricing",
+    "competitive-intelligence",
+    "change-tracking",
+    "monitoring"
+  ]
 }

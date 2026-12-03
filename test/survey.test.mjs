@@ -21,7 +21,7 @@ const routes = {
   '/hub/about': page('About', filler('Company story')),
   '/ar-SA/hub/blog/about-the-lawsuit': page('About the lawsuit', filler('A blog post in another locale')),
   '/signup': `<!doctype html><title>Sign up</title><body><main><h1>Create your account</h1><input type="email" placeholder="Enter your email"><button>Continue</button></main></body>`,
-  '/robots.txt': 'User-agent: *\nDisallow: /search\nSitemap: ORIGIN/sitemap.xml\n',
+  '/robots.txt': 'User-agent: *\nAllow: /$\nAllow: /hub\nAllow: /signup\nAllow: /ar-SA\nAllow: /automations\nAllow: /artifacts\nDisallow: /\nSitemap: ORIGIN/sitemap.xml\n', // an allow-list, like chatgpt.com's
   '/sitemap.xml': '<urlset><url><loc>ORIGIN/hub</loc></url><url><loc>ORIGIN/hub/pricing</loc></url></urlset>'
 };
 const server = http.createServer((req, res) => {

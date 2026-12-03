@@ -1,6 +1,6 @@
 // Pricing Watch tests. Uses an invented company ("Acme") so no real company is described by fixture data.
 //   node test/pricewatch.test.mjs
-import { diffSnapshots, verifyCommentary } from '../plugins/pricewatch/scripts/pw.mjs';
+import { diffSnapshots, verifyCommentary, robotsVerdict } from '../plugins/pricewatch/scripts/pw.mjs';
 
 let failures = 0;
 const t = (name, ok, detail = '') => { console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : detail); if (!ok) failures++; };
@@ -33,6 +33,17 @@ t('commentary with an invented percentage fails', verifyCommentary('acme', 'd', 
 t('a prefix of a real price is rejected ($39 vs $399)', verifyCommentary('acme', 'd', { headline: 'Pro at $39', items: [] }, base, next).length === 1);
 t('a price shown with trailing zeros still matches ($29 vs $29.00)', verifyCommentary('acme', 'd', { headline: 'Starter at $29', items: [] }, snap({ lines: ['Starter $29.00 /month'] }), snap({ lines: ['Starter $29.00 /month'] })).length === 0);
 t('commentary without a headline fails', verifyCommentary('acme', 'd', { items: [] }, base, next).length === 1);
+
+// robots.txt (RFC 9309)
+const allowList = 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /$\nAllow: /pricing\nAllow: /*/pricing\nDisallow: /\n';
+t('an allow-list robots.txt allows an explicitly allowed page (the chatgpt.com shape)', robotsVerdict(allowList, '/pricing/') === true && robotsVerdict(allowList, '/en-US/pricing') === true);
+t('an allow-list robots.txt still blocks everything else', robotsVerdict(allowList, '/account') === false);
+t('the longest matching rule wins', robotsVerdict('User-agent: *\nDisallow: /a\nAllow: /a/public', '/a/public/x') === true && robotsVerdict('User-agent: *\nDisallow: /a\nAllow: /a/public', '/a/private') === false);
+t('on a tie, Allow wins', robotsVerdict('User-agent: *\nDisallow: /x\nAllow: /x', '/x') === true);
+t('consecutive User-agent lines share one group', robotsVerdict('User-agent: Foo\nUser-agent: *\nDisallow: /secret', '/secret') === false);
+t('a group naming our own agent beats the * group', robotsVerdict('User-agent: *\nDisallow: /\n\nUser-agent: PricingWatch\nAllow: /', '/pricing') === true);
+t('wildcards and end anchors work', robotsVerdict('User-agent: *\nDisallow: /*?q=\nDisallow: /end$', '/s?q=1') === false && robotsVerdict('User-agent: *\nDisallow: /end$', '/ending') === true);
+t('no robots rules means allowed', robotsVerdict('', '/anything') === true);
 
 console.log(failures ? `${failures} failing` : 'all passed');
 process.exit(failures ? 1 : 0);

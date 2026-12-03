@@ -73,15 +73,33 @@ async function launch(chromium) {
     throw first;
   }
 }
+// robots.txt per RFC 9309: groups of consecutive User-agent lines; a group naming our own agent beats "*";
+// the longest matching pattern wins and Allow wins a tie. Exported for tests.
+export function robotsVerdict(text, target, token = 'pricingwatch') {
+  const groups = []; let cur = null, lastWasUA = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const m = raw.replace(/#.*/, '').trim().match(/^([a-z-]+)\s*:\s*(.*)$/i); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { if (!lastWasUA || !cur) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasUA = true; continue; }
+    lastWasUA = false;
+    if (cur && (k === 'allow' || k === 'disallow') && v) cur.rules.push({ allow: k === 'allow', pat: v });
+  }
+  const own = groups.filter((g) => g.agents.some((a) => a !== '*' && token.includes(a)));
+  const use = own.length ? own : groups.filter((g) => g.agents.includes('*'));
+  let best = null;
+  for (const r of use.flatMap((g) => g.rules)) {
+    const re = new RegExp('^' + r.pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$'));
+    if (!re.test(target)) continue;
+    if (!best || r.pat.length > best.pat.length || (r.pat.length === best.pat.length && r.allow)) best = r;
+  }
+  return best ? best.allow : true;
+}
 async function robotsAllows(url) {
   try {
     const u = new URL(url);
     const r = await fetch(new URL('/robots.txt', u.origin), { headers: { 'user-agent': 'PricingWatch/0.1' }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return true;
-    let applies = false; const rules = [];
-    for (const raw of (await r.text()).split(/\r?\n/)) { const m = raw.replace(/#.*/, '').trim().match(/^([a-z-]+)\s*:\s*(.*)$/i); if (!m) continue; const k = m[1].toLowerCase(), v = m[2].trim(); if (k === 'user-agent') applies = v === '*' || /pricingwatch/i.test(v); else if (applies && k === 'disallow' && v) rules.push(v); }
-    const target = u.pathname + u.search;
-    return !rules.some((r) => new RegExp('^' + r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')).test(target));
+    return robotsVerdict(await r.text(), u.pathname + u.search);
   } catch { return true; }
 }
 
@@ -166,8 +184,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const id = slug(url);
     if (!wl.pages.some((p) => p.id === id)) wl.pages.push({ id, url, label: opt('label', id), added: today() });
     writeJson(watchFile, wl);
+    const existed = snapDates(id).length > 0;
     const [r] = await snapshotAll(wl.pages.filter((p) => p.id === id));
-    console.log(JSON.stringify(r.ok ? { id, baseline: r.snapshot.capturedAt, lines: r.snapshot.lines.length, planCards: r.snapshot.planCards } : { id, error: r.error }));
+    if (!r.ok && !existed) { wl.pages = wl.pages.filter((p) => p.id !== id); writeJson(watchFile, wl); } // never keep a page with no baseline
+    console.log(JSON.stringify(r.ok ? { id, baseline: r.snapshot.capturedAt, lines: r.snapshot.lines.length, planCards: r.snapshot.planCards } : { id, error: r.error, kept: existed }));
     process.exit(r.ok ? 0 : 1);
   } else if (cmd === 'list') {
     for (const p of wl.pages) console.log(p.id.padEnd(24), p.url, `(${snapDates(p.id).length} snapshots)`);
